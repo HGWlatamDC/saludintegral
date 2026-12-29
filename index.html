@@ -1,9 +1,635 @@
-with open("index-dark-v14.html", "r", encoding="utf-8") as f:
-    html = f.read()
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HGW Latam by DC pro | Bienestar Integral y Oportunidad Team Elite</title>
+    <meta name="description" content="Descubre productos de bienestar diario HGW y la oportunidad de emprender junto a Comunidad Team Elite con acompañamiento digital.">
+    <!-- Fuentes Google: Outfit (Títulos) e Inter (Cuerpo) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
 
-# 1. CSS para sección de testimonios (videos verticales adaptados al tema oscuro verde)
-css_target = """        /* ----- CIENCIA ----- */"""
-css_add = """        /* ----- TESTIMONIOS / HISTORIAS (TEMA OSCURO VERDE) ----- */
+    <style>
+        /* ----- 1. PALETA OSCURA CON DETALLES EN GAMAS DE VERDES Y DIFERENCIACIÓN POR CATEGORÍA ----- */
+        :root {
+            --bg-base: #030706;
+            --bg-surface: #060D0B;
+            --bg-card: #0A1411;
+
+            /* Tonalidades oscuras por categoría / sección (gamas de verdes + matices sutiles) */
+            --dark-all-bg: #0D1815;
+            --dark-all-accent: #4ADE80;
+            --dark-all-border: rgba(74, 222, 128, 0.35);
+
+            --dark-intimo-bg: #121D19;      /* Verde pino / salvia oscura */
+            --dark-intimo-accent: #6EE7B7;
+            --dark-intimo-border: rgba(110, 231, 183, 0.42);
+
+            --dark-energia-bg: #142113;     /* Verde lima / olivo oscuro */
+            --dark-energia-accent: #A3E635;
+            --dark-energia-border: rgba(163, 230, 53, 0.45);
+
+            --dark-descanso-bg: #091B1A;    /* Verde esmeralda / bosque profundo */
+            --dark-descanso-accent: #2DD4BF;
+            --dark-descanso-border: rgba(45, 212, 191, 0.42);
+
+            --dark-combos-bg: #0D1A1C;      /* Verde petróleo oscuro */
+            --dark-lineas-bg: #0A1612;      /* Verde musgo oscuro */
+
+            --text-title: #F3FAF6;
+            --text-body: #CFE3DA;
+            --text-muted: #93B5A6;
+
+            --cta-primary: #16A34A;
+            --cta-hover: #15803D;
+            --accent-wa: #22C55E;
+            --accent-wa-hover: #16A34A;
+
+            --radius-pill: 99px;
+            --radius-card: 20px;
+            --radius-sm: 12px;
+            --nav-height: 72px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+            .reveal, .reveal-left, .reveal-right, .reveal-scale {
+                opacity: 1 !important;
+                transform: none !important;
+            }
+            .marquee-track { animation: none !important; }
+        }
+
+        body {
+            background-color: var(--bg-base);
+            color: var(--text-body);
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Outfit', sans-serif;
+            color: var(--text-title);
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            line-height: 1.25;
+        }
+
+        a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible {
+            outline: 3px solid #4ADE80;
+            outline-offset: 2px;
+        }
+
+        /* ----- BARRA DE PROGRESO ----- */
+        .scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            width: 0%;
+            background: linear-gradient(90deg, #10B981, #4ADE80, #A3E635);
+            z-index: 1200;
+            transition: width 0.08s linear;
+        }
+
+        /* ----- TRANSICIONES VERTICALES NOTORIAS Y FLUIDAS + HORIZONTALES ----- */
+        .reveal {
+            opacity: 0;
+            transform: translateY(64px) scale(0.985);
+            transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+                        transform 1.05s cubic-bezier(0.16, 1, 0.3, 1);
+            will-change: opacity, transform;
+        }
+        .reveal-left {
+            opacity: 0;
+            transform: translateX(-44px) translateY(20px);
+            transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+                        transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+            will-change: opacity, transform;
+        }
+        .reveal-right {
+            opacity: 0;
+            transform: translateX(44px) translateY(20px);
+            transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+                        transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+            will-change: opacity, transform;
+        }
+        .reveal-scale {
+            opacity: 0;
+            transform: translateY(54px) scale(0.94);
+            transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+                        transform 1.05s cubic-bezier(0.16, 1, 0.3, 1);
+            will-change: opacity, transform;
+        }
+
+        .reveal.is-visible,
+        .reveal-left.is-visible,
+        .reveal-right.is-visible,
+        .reveal-scale.is-visible {
+            opacity: 1;
+            transform: translate(0, 0) scale(1);
+        }
+        .section-header.reveal {
+            transform: translateY(42px) scale(0.97);
+        }
+
+        .delay-1 { transition-delay: 0.08s; }
+        .delay-2 { transition-delay: 0.16s; }
+        .delay-3 { transition-delay: 0.24s; }
+        .delay-4 { transition-delay: 0.32s; }
+        .delay-5 { transition-delay: 0.40s; }
+
+        /* ----- MARQUESINA HORIZONTAL CONTINUA ----- */
+        .marquee-strip {
+            background: linear-gradient(90deg, #0D1915, #12241D, #152514, #0B1E1B, #0D1915);
+            border-top: 1px solid rgba(74, 222, 128, 0.18);
+            border-bottom: 1px solid rgba(74, 222, 128, 0.18);
+            overflow: hidden;
+            white-space: nowrap;
+            padding: 13px 0;
+        }
+        .marquee-track {
+            display: inline-flex;
+            align-items: center;
+            gap: 36px;
+            animation: marqueeScroll 28s linear infinite;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+            font-size: 0.86rem;
+            letter-spacing: 0.9px;
+            text-transform: uppercase;
+            color: #86EFAC;
+        }
+        .marquee-strip:hover .marquee-track { animation-play-state: paused; }
+        .marquee-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #A3E635;
+            display: inline-block;
+        }
+        @keyframes marqueeScroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* ----- SEGUNDO TEXTO HORIZONTAL SEPARADO, GRANDE, SIN NÚMEROS NI TRAZO HUECO ----- */
+        .h-parallax-wrap {
+            margin-top: 26px;
+            margin-bottom: 14px;
+            overflow: hidden;
+            padding: 26px 0;
+            background:
+                radial-gradient(ellipse at 50% 50%, rgba(74, 222, 128, 0.14), transparent 70%),
+                linear-gradient(90deg, #030806, #091813, #040B09);
+            border-top: 1px solid rgba(74, 222, 128, 0.24);
+            border-bottom: 1px solid rgba(110, 231, 183, 0.28);
+            box-shadow: inset 0 10px 28px rgba(0, 0, 0, 0.65), inset 0 -10px 28px rgba(0, 0, 0, 0.65), 0 14px 36px rgba(0, 0, 0, 0.55);
+        }
+        .h-parallax-track {
+            display: inline-flex;
+            align-items: center;
+            gap: 36px;
+            white-space: nowrap;
+            will-change: transform;
+            transform: translateX(0px);
+        }
+        .h-parallax-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 18px;
+            padding: 12px 26px;
+            border-radius: var(--radius-pill);
+            background: linear-gradient(145deg, rgba(20, 48, 36, 0.85), rgba(7, 17, 13, 0.94));
+            border: 1px solid rgba(74, 222, 128, 0.34);
+            color: #E7FFF3;
+            font-family: 'Outfit', sans-serif;
+            font-size: clamp(1.35rem, 2.6vw, 2.05rem);
+            font-weight: 800;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            text-shadow: 0 0 22px rgba(74, 222, 128, 0.32), 0 4px 12px rgba(0, 0, 0, 0.85);
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(167, 243, 208, 0.25);
+        }
+        .h-parallax-pill::after {
+            content: "•";
+            color: #4ADE80;
+            margin-left: 10px;
+            text-shadow: 0 0 14px rgba(74, 222, 128, 0.75);
+        }
+
+        /* ----- NAVBAR OSCURO VERDE ----- */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            min-height: var(--nav-height);
+            background: rgba(8, 14, 12, 0.9);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 5%;
+            border-bottom: 1px solid rgba(74, 222, 128, 0.14);
+            z-index: 1000;
+        }
+
+        .logo {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: var(--text-title);
+            text-decoration: none;
+            white-space: nowrap;
+        }
+        .logo span { color: #4ADE80; }
+
+        .nav-right { display: flex; align-items: center; gap: 14px; }
+        .nav-links { display: flex; gap: 16px; list-style: none; }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-body);
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: color 0.25s ease;
+        }
+        .nav-links a:hover { color: #4ADE80; }
+
+        .btn-wa-header {
+            background: var(--accent-wa);
+            color: #051A0E;
+            padding: 9px 18px;
+            border-radius: var(--radius-pill);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.83rem;
+            white-space: nowrap;
+            transition: transform 0.25s ease, background 0.25s ease;
+        }
+        .btn-wa-header:hover { background: var(--accent-wa-hover); color: #FFFFFF; transform: translateY(-2px); }
+
+        .hamburger-btn {
+            display: none;
+            flex-direction: column;
+            justify-content: space-between;
+            width: 28px;
+            height: 20px;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            padding: 0;
+        }
+        .hamburger-btn span { width: 100%; height: 3px; background: var(--text-title); border-radius: 2px; transition: all 0.3s ease; }
+        .hamburger-btn.active span:nth-child(1) { transform: translateY(8.5px) rotate(45deg); }
+        .hamburger-btn.active span:nth-child(2) { opacity: 0; }
+        .hamburger-btn.active span:nth-child(3) { transform: translateY(-8.5px) rotate(-45deg); }
+
+        /* ----- HERO SLIDER OSCURO ----- */
+        .hero-slider {
+            margin-top: var(--nav-height);
+            position: relative;
+            overflow: hidden;
+            width: 100%;
+            min-height: 490px;
+            background: #080E0C;
+        }
+
+        .slider-track {
+            display: flex;
+            width: 200%;
+            min-height: 490px;
+            transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .slide {
+            width: 50%;
+            min-height: 490px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 52px 7% 68px 7%;
+            color: var(--text-title);
+        }
+
+        .slide-1 {
+            background: radial-gradient(circle at 50% 25%, rgba(74, 222, 128, 0.22), transparent 55%),
+                        linear-gradient(180deg, rgba(8, 14, 12, 0.72), rgba(8, 14, 12, 0.96)),
+                        url('https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1600&q=80') center/cover;
+        }
+
+        .slide-2 {
+            background: radial-gradient(circle at 50% 25%, rgba(45, 212, 191, 0.22), transparent 55%),
+                        linear-gradient(180deg, rgba(8, 14, 12, 0.74), rgba(8, 14, 12, 0.96)),
+                        url('https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1600&q=80') center/cover;
+        }
+
+        .slide-kicker {
+            display: inline-block;
+            background: rgba(74, 222, 128, 0.14);
+            border: 1px solid rgba(74, 222, 128, 0.42);
+            color: #86EFAC;
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.76rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            padding: 6px 16px;
+            border-radius: var(--radius-pill);
+            margin-bottom: 16px;
+        }
+
+        .slide h1, .slide .hero-h2 {
+            font-size: clamp(1.8rem, 4vw, 2.85rem);
+            font-weight: 800;
+            color: #FFFFFF;
+            margin-bottom: 14px;
+            max-width: 860px;
+        }
+
+        .slide p { font-size: 1.02rem; max-width: 680px; margin-bottom: 24px; color: var(--text-body); }
+
+        .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; width: 100%; }
+
+        .btn-slide-cta {
+            background: var(--cta-primary);
+            color: #FFFFFF;
+            padding: 13px 28px;
+            border-radius: var(--radius-pill);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.92rem;
+            border: none;
+            cursor: pointer;
+            transition: transform 0.25s ease, background 0.25s ease;
+        }
+        .btn-slide-cta:hover { background: var(--cta-hover); transform: translateY(-2px); }
+
+        .btn-slide-ghost {
+            background: rgba(255, 255, 255, 0.08);
+            color: var(--text-title);
+            padding: 13px 26px;
+            border-radius: var(--radius-pill);
+            font-weight: 600;
+            font-size: 0.92rem;
+            border: 1px solid rgba(134, 239, 172, 0.35);
+            cursor: pointer;
+            text-decoration: none;
+            transition: background 0.25s ease, transform 0.25s ease;
+        }
+        .btn-slide-ghost:hover { background: rgba(74, 222, 128, 0.16); transform: translateY(-2px); }
+
+        .slider-controls {
+            position: absolute;
+            bottom: 18px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+            z-index: 5;
+        }
+        .slider-dot { width: 10px; height: 10px; border-radius: 50%; border: none; background: rgba(255,255,255,0.35); cursor: pointer; transition: all 0.25s ease; }
+        .slider-dot.active { width: 28px; border-radius: 99px; background: #4ADE80; }
+
+        .slider-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            border: 1px solid rgba(134, 239, 172, 0.3);
+            background: rgba(8, 14, 12, 0.72);
+            color: var(--text-title);
+            font-size: 1.2rem;
+            cursor: pointer;
+            z-index: 5;
+        }
+        .slider-arrow.prev { left: 16px; }
+        .slider-arrow.next { right: 16px; }
+
+        /* ----- SELECTOR DUAL (SIN SUPERPOSICIÓN EN MÓVIL) ----- */
+        .split-intent-wrapper {
+            max-width: 1140px;
+            margin: 24px auto 12px auto;
+            padding: 0 18px;
+            position: relative;
+            z-index: 10;
+        }
+        .split-intent-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
+
+        .intent-card {
+            background: #101D18;
+            border: 1px solid rgba(110, 231, 183, 0.35);
+            border-radius: var(--radius-card);
+            padding: 24px 26px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 16px;
+        }
+        .intent-card.business {
+            background: #132216;
+            border-color: rgba(163, 230, 53, 0.42);
+        }
+        .intent-card h2 { font-size: 1.18rem; text-align: center; }
+        .intent-card.business h2 { color: #BEF264; }
+        .intent-card p { font-size: 0.9rem; color: var(--text-muted); text-align: center; }
+
+        /* ----- SECCIONES OSCURAS CON DIFERENCIACIÓN VERDE ----- */
+        .section-block {
+            padding: 72px 5%;
+            border-bottom: 1px solid rgba(74, 222, 128, 0.08);
+            transition: background-color 0.45s ease;
+            overflow-x: clip;
+        }
+        .container { max-width: 1200px; margin: 0 auto; }
+
+        .bg-dark-base { background-color: var(--bg-base); }
+        .bg-dark-combos { background-color: var(--dark-combos-bg); }
+        .bg-dark-lineas { background-color: var(--dark-lineas-bg); }
+        .bg-dark-ciencia { background-color: var(--bg-surface); }
+
+        #tendencia { background-color: var(--dark-all-bg); }
+        #tendencia[data-theme="intimo"] { background-color: var(--dark-intimo-bg); }
+        #tendencia[data-theme="energia"] { background-color: var(--dark-energia-bg); }
+        #tendencia[data-theme="descanso"] { background-color: var(--dark-descanso-bg); }
+
+        .section-header { text-align: center; max-width: 760px; margin: 0 auto 38px auto; }
+
+        .section-tag {
+            background: rgba(74, 222, 128, 0.14);
+            color: #86EFAC;
+            border: 1px solid rgba(74, 222, 128, 0.35);
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+            font-size: 0.76rem;
+            padding: 6px 16px;
+            border-radius: var(--radius-pill);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: inline-block;
+            margin-bottom: 12px;
+            transition: all 0.3s ease;
+        }
+
+        #tendencia[data-theme="intimo"] .section-tag {
+            background: rgba(110, 231, 183, 0.16);
+            color: #A7F3D0;
+            border-color: var(--dark-intimo-border);
+        }
+        #tendencia[data-theme="energia"] .section-tag {
+            background: rgba(163, 230, 53, 0.16);
+            color: #D9F99D;
+            border-color: var(--dark-energia-border);
+        }
+        #tendencia[data-theme="descanso"] .section-tag {
+            background: rgba(45, 212, 191, 0.16);
+            color: #99F6E4;
+            border-color: var(--dark-descanso-border);
+        }
+
+        .section-title { font-size: clamp(1.65rem, 3vw, 2.22rem); font-weight: 800; margin-bottom: 10px; }
+
+        /* ----- FILTROS ----- */
+        .filter-bar { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 32px; }
+
+        .filter-btn {
+            background: rgba(74, 222, 128, 0.06);
+            color: var(--text-body);
+            border: 1px solid rgba(74, 222, 128, 0.22);
+            padding: 9px 20px;
+            border-radius: var(--radius-pill);
+            font-family: 'Outfit', sans-serif;
+            font-weight: 600;
+            font-size: 0.88rem;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+        .filter-btn[data-filter="all"].active { background: #4ADE80; color: #061A10; border-color: #4ADE80; }
+        .filter-btn[data-filter="intimo"].active { background: #6EE7B7; color: #061C15; border-color: #6EE7B7; }
+        .filter-btn[data-filter="energia"].active { background: #A3E635; color: #121D05; border-color: #A3E635; }
+        .filter-btn[data-filter="descanso"].active { background: #2DD4BF; color: #041D1B; border-color: #2DD4BF; }
+
+        /* ----- GRIDS Y TARJETAS OSCURAS VERDES ----- */
+        .products-grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 22px;
+        }
+        @media (max-width: 900px) {
+            .products-grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        }
+        @media (max-width: 580px) {
+            .products-grid-3 { grid-template-columns: 1fr; }
+        }
+        .science-grid, .pillars-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 22px;
+        }
+
+        .pillar-card, .product-card, .science-card {
+            background: var(--bg-card);
+            border-radius: var(--radius-card);
+            padding: 24px;
+            border: 1px solid rgba(74, 222, 128, 0.18);
+            box-shadow: 0 16px 36px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(134, 239, 172, 0.12);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, opacity 0.6s ease;
+        }
+        .pillar-card { text-align: center; }
+
+        .product-card[data-category="intimo"] {
+            background: linear-gradient(180deg, #152822 0%, #101A17 100%);
+            border-top: 3px solid var(--dark-intimo-accent);
+        }
+        .product-card[data-category="energia"] {
+            background: linear-gradient(180deg, #1B2C16 0%, #101A14 100%);
+            border-top: 3px solid var(--dark-energia-accent);
+        }
+        .product-card[data-category="descanso"] {
+            background: linear-gradient(180deg, #0E2726 0%, #0F191A 100%);
+            border-top: 3px solid var(--dark-descanso-accent);
+        }
+
+        .product-card:hover, .science-card:hover, .pillar-card:hover { transform: translateY(-6px); border-color: rgba(74, 222, 128, 0.45); box-shadow: 0 24px 48px rgba(0, 0, 0, 0.78), 0 0 28px rgba(74, 222, 128, 0.16); }
+        .product-card.hidden { display: none; }
+
+        .product-visual {
+            height: 136px;
+            border-radius: var(--radius-sm);
+            margin-bottom: 16px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+            font-size: 0.9rem;
+            color: var(--text-title);
+            background: rgba(74, 222, 128, 0.06);
+            border: 1px solid rgba(74, 222, 128, 0.14);
+        }
+        .product-visual .emoji { font-size: 2.3rem; }
+
+        .product-hook { font-family: 'Outfit', sans-serif; font-size: 0.96rem; font-weight: 700; margin-bottom: 8px; }
+        .product-card[data-category="intimo"] .product-hook { color: var(--dark-intimo-accent); }
+        .product-card[data-category="energia"] .product-hook { color: var(--dark-energia-accent); }
+        .product-card[data-category="descanso"] .product-hook { color: var(--dark-descanso-accent); }
+
+        .product-card h3 { font-size: 1.18rem; margin-bottom: 10px; font-weight: 800; }
+        .product-card p { font-size: 0.9rem; margin-bottom: 16px; flex-grow: 1; color: var(--text-body); }
+
+        .badges-container { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 18px; }
+        .badge-pill {
+            background: rgba(74, 222, 128, 0.12);
+            color: #A7F3D0;
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.72rem;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: var(--radius-pill);
+        }
+
+        .btn-buy {
+            background: var(--cta-primary);
+            color: #FFFFFF;
+            text-align: center;
+            padding: 13px 22px;
+            border-radius: var(--radius-pill);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            border: none;
+            cursor: pointer;
+            display: block;
+            transition: background 0.25s ease, transform 0.25s ease;
+        }
+        .btn-buy:hover { background: var(--cta-hover); transform: translateY(-2px); }
+
+        /* ----- TESTIMONIOS / HISTORIAS (TEMA OSCURO VERDE) ----- */
         .bg-dark-testimonios { background-color: #071310; }
         .video-grid-3 {
             display: grid;
@@ -55,105 +681,801 @@ css_add = """        /* ----- TESTIMONIOS / HISTORIAS (TEMA OSCURO VERDE) ----- 
             box-shadow: 0 8px 20px rgba(22, 163, 74, 0.4);
         }
 
-        /* ----- CIENCIA ----- */"""
-assert css_target in html, "css_target not found"
-html = html.replace(css_target, css_add, 1)
+        /* ----- CIENCIA ----- */
+        .science-card { padding: 0; overflow: hidden; }
+        .science-img { width: 100%; height: 185px; background-size: cover; background-position: center; position: relative; }
+        .science-overlay {
+            position: absolute; bottom: 0; left: 0; width: 100%; padding: 10px 18px;
+            background: linear-gradient(to top, rgba(8, 14, 12, 0.94), transparent);
+            color: #86EFAC; font-weight: 700; font-size: 0.84rem;
+        }
+        .science-body { padding: 22px; text-align: center; }
+        .science-body h3 { font-size: 1.15rem; margin-bottom: 8px; }
+        .science-body p { font-size: 0.9rem; color: var(--text-muted); }
 
-# 2. Actualizar enlace del menú para incluir Historias
-nav_target = """                <li><a href="#prevencion">Ingredientes</a></li>"""
-nav_add = """                <li><a href="#prevencion">Lo diferente</a></li>
-                <li><a href="#testimonios">Historias</a></li>"""
-assert nav_target in html, "nav_target not found"
-html = html.replace(nav_target, nav_add, 1)
+        /* ----- 5 LÍNEAS EN UNA SOLA FILA HORIZONTAL ----- */
+        .categories-5-row {
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: 16px;
+        }
 
-# 3. Reemplazar los 6 productos en #tendencia con hooks, descripciones y badges exactos del código inicial
-old_products = """            <div class="products-grid-3" id="productsGrid">
-                <article class="product-card" data-category="intimo">
-                    <div>
-                        <div class="product-visual"><span class="emoji">🌸</span><span>Toallas de Día</span></div>
-                        <div class="product-hook">Frescura y suavidad durante tu periodo.</div>
-                        <h3>Toallas de Día con Anión</h3>
-                        <p>Diseñadas con capa suave de algodón y banda de aniones para brindar comodidad y sensación de frescura.</p>
-                        <div class="badges-container">
-                            <span class="badge-pill">Algodón suave</span>
-                            <span class="badge-pill">Banda de aniones</span>
-                        </div>
-                    </div>
-                    <a href="https://wa.me/573041222672?text=Hola%20Daniel,%20quiero%20precio%20de%20Toallas%20de%20D%C3%ADa%20(origen%3Dprod_toallas)." class="btn-buy" target="_blank" rel="noopener noreferrer">Pedir por WhatsApp</a>
-                </article>
+        .category-item-card {
+            background: rgba(74, 222, 128, 0.05);
+            border-radius: var(--radius-card);
+            padding: 22px 14px;
+            border: 1px solid rgba(74, 222, 128, 0.18);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            text-decoration: none;
+            color: var(--text-title);
+            min-width: 0;
+            transition: transform 0.28s ease, border-color 0.28s ease;
+        }
+        .category-item-card:hover { transform: translateY(-6px); border-color: #4ADE80; }
 
-                <article class="product-card" data-category="intimo">
-                    <div>
-                        <div class="product-visual"><span class="emoji">💧</span><span>Protectores Diarios</span></div>
-                        <div class="product-hook">Cuidado ligero y transpirable para todos los días.</div>
-                        <h3>Protectores Diarios con Anión</h3>
-                        <p>Textura cómoda y respirable con cinta de aniones, ideales para acompañar tu higiene íntima diaria.</p>
-                        <div class="badges-container">
-                            <span class="badge-pill">Transpirables</span>
-                            <span class="badge-pill">Uso diario</span>
-                        </div>
-                    </div>
-                    <a href="https://wa.me/573041222672?text=Hola%20Daniel,%20quiero%20precio%20de%20Protectores%20Diarios%20(origen%3Dprod_protectores)." class="btn-buy" target="_blank" rel="noopener noreferrer">Pedir por WhatsApp</a>
-                </article>
+        .cat-icon-wrapper {
+            width: 54px; height: 54px;
+            background: rgba(74, 222, 128, 0.14);
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.6rem; margin-bottom: 10px;
+        }
+        .category-item-card h3 { font-size: 0.95rem; }
+        .category-item-card span { font-size: 0.74rem; color: var(--text-muted); margin-top: 4px; }
 
-                <article class="product-card" data-category="descanso">
-                    <div>
-                        <div class="product-visual"><span class="emoji">🧼</span><span>Jabón de Turmalina</span></div>
-                        <div class="product-hook">Convierte tu ducha nocturna en un momento de calma.</div>
-                        <h3>Jabón de Turmalina</h3>
-                        <p>Limpieza profunda enriquecida con minerales de turmalina para dejar la piel suave al final del día.</p>
-                        <div class="badges-container">
-                            <span class="badge-pill">Limpieza diaria</span>
-                            <span class="badge-pill">Rutina nocturna</span>
-                        </div>
-                    </div>
-                    <a href="https://wa.me/573041222672?text=Hola%20Daniel,%20quiero%20precio%20de%20Jab%C3%B3n%20de%20Turmalina%20(origen%3Dprod_jabon)." class="btn-buy" target="_blank" rel="noopener noreferrer">Pedir por WhatsApp</a>
-                </article>
+        @media (max-width: 1023px) {
+            .categories-5-row {
+                display: flex;
+                overflow-x: auto;
+                scroll-snap-type: x mandatory;
+                padding-bottom: 12px;
+                gap: 12px;
+            }
+            .category-item-card { flex: 0 0 175px; scroll-snap-align: start; }
+        }
 
-                <article class="product-card" data-category="energia">
-                    <div>
-                        <div class="product-visual"><span class="emoji">🫐</span><span>BlueBerry Candy</span></div>
-                        <div class="product-hook">¿Muchas horas frente a pantallas?</div>
-                        <h3>BlueBerry Candy</h3>
-                        <p>Caramelos funcionales con extracto de arándano azul, prácticos para llevar contigo.</p>
-                        <div class="badges-container">
-                            <span class="badge-pill">Arándano azul</span>
-                            <span class="badge-pill">Práctico</span>
-                        </div>
-                    </div>
-                    <a href="https://wa.me/573041222672?text=Hola%20Daniel,%20quiero%20precio%20de%20BlueBerry%20Candy%20(origen%3Dprod_candy)." class="btn-buy" target="_blank" rel="noopener noreferrer">Pedir por WhatsApp</a>
-                </article>
+        /* ----- MÉTRICAS DE NEGOCIO (PROFUNDIDAD + BRILLOS VERDES) ----- */
+        .biz-metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 16px;
+            margin-bottom: 28px;
+        }
+        .biz-metric-card {
+            background: linear-gradient(160deg, rgba(16, 38, 28, 0.92), rgba(5, 12, 9, 0.96));
+            border: 1px solid rgba(74, 222, 128, 0.34);
+            border-radius: var(--radius-card);
+            padding: 22px 18px;
+            text-align: center;
+            box-shadow: 0 16px 34px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(167, 243, 208, 0.2);
+            transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+        }
+        .biz-metric-card:hover {
+            transform: translateY(-5px);
+            border-color: #4ADE80;
+            box-shadow: 0 22px 44px rgba(0, 0, 0, 0.78), 0 0 24px rgba(74, 222, 128, 0.18);
+        }
+        .biz-metric-num {
+            font-family: 'Outfit', sans-serif;
+            font-size: clamp(1.65rem, 3vw, 2.35rem);
+            font-weight: 800;
+            line-height: 1.1;
+            color: #4ADE80;
+            text-shadow: 0 0 20px rgba(74, 222, 128, 0.38);
+            margin-bottom: 6px;
+        }
+        .biz-metric-card.lime .biz-metric-num {
+            color: #BEF264;
+            text-shadow: 0 0 20px rgba(190, 242, 100, 0.32);
+        }
+        .biz-metric-label {
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.92rem;
+            font-weight: 700;
+            color: var(--text-title);
+            margin-bottom: 6px;
+        }
+        .biz-metric-desc {
+            font-size: 0.84rem;
+            color: var(--text-muted);
+            line-height: 1.45;
+        }
+        .biz-perks-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 14px;
+            margin-bottom: 32px;
+        }
+        .biz-perk-item {
+            background: rgba(5, 11, 9, 0.72);
+            border: 1px solid rgba(110, 231, 183, 0.22);
+            border-radius: var(--radius-sm);
+            padding: 15px 18px;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            font-size: 0.9rem;
+            color: var(--text-body);
+            box-shadow: inset 0 1px 0 rgba(167, 243, 208, 0.1);
+        }
+        .biz-perk-badge {
+            flex-shrink: 0;
+            background: rgba(74, 222, 128, 0.16);
+            color: #86EFAC;
+            border: 1px solid rgba(74, 222, 128, 0.35);
+            font-family: 'Outfit', sans-serif;
+            font-weight: 800;
+            font-size: 0.78rem;
+            padding: 4px 10px;
+            border-radius: var(--radius-pill);
+        }
 
-                <article class="product-card" data-category="energia">
-                    <div>
-                        <div class="product-visual"><span class="emoji">🍵</span><span>Lactiberry</span></div>
-                        <div class="product-hook">Acompaña tu bienestar digestivo cada día.</div>
-                        <h3>Lactiberry</h3>
-                        <p>Bebida con mezcla de arándanos y té negro para sumar variedad práctica a tu rutina.</p>
-                        <div class="badges-container">
-                            <span class="badge-pill">Té negro y arándanos</span>
-                            <span class="badge-pill">Bienestar diario</span>
-                        </div>
-                    </div>
-                    <a href="https://wa.me/573041222672?text=Hola%20Daniel,%20quiero%20precio%20de%20Lactiberry%20(origen%3Dprod_lactiberry)." class="btn-buy" target="_blank" rel="noopener noreferrer">Pedir por WhatsApp</a>
-                </article>
+        /* ----- SIMULADOR / TABLA DE AHORRO (30% - 52%) ----- */
+        .biz-sim-box {
+            background: rgba(4, 10, 8, 0.85);
+            border: 1px solid rgba(74, 222, 128, 0.32);
+            border-radius: var(--radius-card);
+            padding: 26px 22px;
+            margin-bottom: 30px;
+            box-shadow: 0 18px 36px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(167, 243, 208, 0.14);
+        }
+        .biz-sim-header {
+            text-align: center;
+            margin-bottom: 18px;
+        }
+        .biz-sim-header h3 {
+            font-size: 1.2rem;
+            color: #A7F3D0;
+            margin-bottom: 6px;
+        }
+        .biz-sim-header p {
+            font-size: 0.86rem;
+            color: var(--text-muted);
+        }
+        .biz-sim-controls {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        .biz-sim-controls label {
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.92rem;
+            color: var(--text-title);
+        }
+        .biz-sim-range {
+            width: min(100%, 420px);
+            accent-color: #4ADE80;
+            cursor: pointer;
+        }
+        .biz-table-wrap {
+            overflow-x: auto;
+        }
+        .biz-compare-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 480px;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+        .biz-compare-table th,
+        .biz-compare-table td {
+            padding: 13px 14px;
+            border-bottom: 1px solid rgba(74, 222, 128, 0.16);
+        }
+        .biz-compare-table th {
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+            color: #86EFAC;
+            background: rgba(74, 222, 128, 0.08);
+            text-transform: uppercase;
+            font-size: 0.78rem;
+            letter-spacing: 0.05em;
+        }
+        .biz-compare-table td.highlight-30 {
+            color: #A7F3D0;
+            font-weight: 700;
+        }
+        .biz-compare-table td.highlight-52 {
+            color: #BEF264;
+            font-weight: 800;
+            font-size: 0.98rem;
+        }
 
-                <article class="product-card" data-category="descanso">
-                    <div>
-                        <div class="product-visual"><span class="emoji">👟</span><span>Plantillas de Turmalina</span></div>
-                        <div class="product-hook">Más confort al caminar o trabajar de pie.</div>
-                        <h3>Plantillas de Turmalina</h3>
-                        <p>Diseñadas con nódulos de turmalina para ofrecer sensación de masaje en jornadas largas.</p>
-                        <div class="badges-container">
-                            <span class="badge-pill">Efecto masaje</span>
-                            <span class="badge-pill">Confort diario</span>
-                        </div>
-                    </div>
-                    <a href="https://wa.me/573041222672?text=Hola%20Daniel,%20quiero%20precio%20de%20Plantillas%20de%20Turmalina%20(origen%3Dprod_plantillas)." class="btn-buy" target="_blank" rel="noopener noreferrer">Pedir por WhatsApp</a>
-                </article>
-            </div>"""
 
-new_products = """            <div class="products-grid-3" id="productsGrid">
+        /* ----- SIMULADOR DE SOCIOS MÁSTER (BONO INICIO, EQUIPO Y RESIDUAL) ----- */
+        .biz-sim-divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(74, 222, 128, 0.32), transparent);
+            margin: 30px 0;
+        }
+        .biz-partner-header {
+            text-align: center;
+            margin-bottom: 18px;
+        }
+        .biz-partner-header h3 {
+            font-size: 1.22rem;
+            color: #BEF264;
+            margin-bottom: 6px;
+        }
+        .biz-partner-header p {
+            font-size: 0.86rem;
+            color: var(--text-muted);
+        }
+        .biz-partner-meta {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        .biz-partner-pill {
+            background: rgba(74, 222, 128, 0.08);
+            border: 1px solid rgba(110, 231, 183, 0.25);
+            color: #D1FAE5;
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 6px 14px;
+            border-radius: var(--radius-pill);
+        }
+        .biz-partner-pill strong {
+            color: #4ADE80;
+        }
+        .biz-bonuses-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px;
+            margin-bottom: 18px;
+        }
+        @media (max-width: 680px) {
+            .biz-bonuses-grid { grid-template-columns: 1fr; }
+        }
+        .biz-bonus-card {
+            background: rgba(10, 24, 18, 0.9);
+            border: 1px solid rgba(74, 222, 128, 0.28);
+            border-top: 3px solid #4ADE80;
+            border-radius: var(--radius-sm);
+            padding: 18px 14px;
+            text-align: center;
+        }
+        .biz-bonus-card .b-pct {
+            display: inline-block;
+            background: rgba(74, 222, 128, 0.14);
+            color: #86EFAC;
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.72rem;
+            font-weight: 700;
+            padding: 3px 10px;
+            border-radius: var(--radius-pill);
+            margin-bottom: 8px;
+        }
+        .biz-bonus-card .b-title {
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.92rem;
+            font-weight: 700;
+            color: var(--text-title);
+            margin-bottom: 6px;
+        }
+        .biz-bonus-card .b-val {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: #4ADE80;
+        }
+        .biz-bonus-card .b-sub {
+            font-size: 0.76rem;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+        .biz-partner-total {
+            background: linear-gradient(135deg, rgba(16, 48, 32, 0.95), rgba(6, 16, 12, 0.98));
+            border: 1px solid rgba(190, 242, 100, 0.48);
+            border-radius: var(--radius-card);
+            padding: 20px 18px;
+            text-align: center;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
+        }
+        .biz-partner-total .t-lbl {
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.82rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: #D9F99D;
+            margin-bottom: 4px;
+        }
+        .biz-partner-total .t-val {
+            font-family: 'Outfit', sans-serif;
+            font-size: clamp(1.7rem, 3.5vw, 2.3rem);
+            font-weight: 800;
+            color: #BEF264;
+            text-shadow: 0 0 20px rgba(190, 242, 100, 0.3);
+        }
+        .biz-partner-total .t-note {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            margin-top: 6px;
+        }
+        .biz-grand-total {
+            margin-top: 22px;
+            background: linear-gradient(135deg, rgba(22, 163, 74, 0.2), rgba(10, 28, 20, 0.96));
+            border: 1px solid rgba(74, 222, 128, 0.52);
+            border-radius: var(--radius-card);
+            padding: 22px 20px;
+            text-align: center;
+            box-shadow: 0 14px 32px rgba(0, 0, 0, 0.6), 0 0 24px rgba(74, 222, 128, 0.14);
+        }
+        .biz-grand-total .g-lbl {
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.84rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: #86EFAC;
+            margin-bottom: 6px;
+        }
+        .biz-grand-total .g-val {
+            font-family: 'Outfit', sans-serif;
+            font-size: clamp(1.85rem, 3.8vw, 2.55rem);
+            font-weight: 800;
+            color: #4ADE80;
+            text-shadow: 0 0 22px rgba(74, 222, 128, 0.35);
+            line-height: 1.1;
+        }
+        .biz-grand-total .g-breakdown {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px 22px;
+            margin-top: 10px;
+            font-size: 0.86rem;
+            color: var(--text-body);
+        }
+        .biz-grand-total .g-breakdown strong {
+            color: #BEF264;
+        }
+
+        /* ----- NEGOCIO REDISEÑADO (ESCANEABLE, POR BLOQUES VISUALES) ----- */
+        .biz-hook-banner {
+            text-align: center;
+            max-width: 780px;
+            margin: 0 auto 38px auto;
+        }
+        .biz-hook-kicker {
+            display: inline-block;
+            background: rgba(190, 242, 100, 0.14);
+            color: #BEF264;
+            border: 1px solid rgba(190, 242, 100, 0.38);
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+            font-size: 0.76rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            padding: 6px 16px;
+            border-radius: var(--radius-pill);
+            margin-bottom: 14px;
+        }
+        .biz-hook-banner h2 {
+            font-size: clamp(1.8rem, 3.6vw, 2.6rem);
+            font-weight: 800;
+            color: #F3FAF6;
+            line-height: 1.18;
+            margin-bottom: 12px;
+        }
+        .biz-hook-banner h2 span {
+            color: #4ADE80;
+            text-shadow: 0 0 22px rgba(74, 222, 128, 0.35);
+        }
+        .biz-hook-banner p {
+            color: var(--text-muted);
+            font-size: 1.02rem;
+            max-width: 620px;
+            margin: 0 auto;
+        }
+
+        /* Paso 2: Cifras grandes + Viajes/Auto (fila limpia de alto impacto) */
+        .biz-big-stats {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 16px;
+            margin-bottom: 18px;
+        }
+        @media (max-width: 768px) {
+            .biz-big-stats { grid-template-columns: 1fr; }
+        }
+        .biz-stat-hero {
+            background: linear-gradient(160deg, rgba(16, 42, 30, 0.94), rgba(4, 11, 8, 0.98));
+            border: 1px solid rgba(74, 222, 128, 0.38);
+            border-radius: var(--radius-card);
+            padding: 28px 18px;
+            text-align: center;
+            box-shadow: 0 18px 36px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(167, 243, 208, 0.2);
+            transition: transform 0.25s ease, border-color 0.25s ease;
+        }
+        .biz-stat-hero:hover {
+            transform: translateY(-4px);
+            border-color: #4ADE80;
+        }
+        .biz-stat-hero .stat-val {
+            font-family: 'Outfit', sans-serif;
+            font-size: clamp(2rem, 4vw, 2.7rem);
+            font-weight: 800;
+            line-height: 1.05;
+            color: #4ADE80;
+            text-shadow: 0 0 22px rgba(74, 222, 128, 0.4);
+            margin-bottom: 6px;
+        }
+        .biz-stat-hero.lime .stat-val {
+            color: #BEF264;
+            text-shadow: 0 0 22px rgba(190, 242, 100, 0.35);
+        }
+        .biz-stat-hero .stat-lbl {
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.92rem;
+            font-weight: 700;
+            color: var(--text-title);
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        /* Paso 3: Estilo de vida (2 pills horizontales compactas) */
+        .biz-lifestyle-row {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px;
+            margin-bottom: 38px;
+        }
+        @media (max-width: 680px) {
+            .biz-lifestyle-row { grid-template-columns: 1fr; }
+        }
+        .biz-life-pill {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            background: rgba(74, 222, 128, 0.08);
+            border: 1px solid rgba(110, 231, 183, 0.28);
+            border-radius: var(--radius-pill);
+            padding: 14px 22px;
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.96rem;
+            font-weight: 700;
+            color: #E7FFF3;
+            text-align: center;
+        }
+        .biz-life-pill .icon {
+            font-size: 1.25rem;
+        }
+
+        /* Subtítulos de bloque minimalistas */
+        .biz-sub-label {
+            text-align: center;
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.78rem;
+            font-weight: 800;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: #86EFAC;
+            margin-bottom: 16px;
+        }
+
+        /* Paso 4: Características del Plan (4 chips ultra-concisos) */
+        .biz-plan-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 14px;
+            margin-bottom: 36px;
+        }
+        @media (max-width: 900px) {
+            .biz-plan-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        }
+        @media (max-width: 500px) {
+            .biz-plan-grid { grid-template-columns: 1fr; }
+        }
+        .biz-plan-card {
+            background: rgba(5, 12, 9, 0.78);
+            border: 1px solid rgba(74, 222, 128, 0.25);
+            border-top: 3px solid #4ADE80;
+            border-radius: var(--radius-sm);
+            padding: 20px 14px;
+            text-align: center;
+            transition: transform 0.25s ease, border-color 0.25s ease;
+        }
+        .biz-plan-card:hover {
+            transform: translateY(-3px);
+            border-color: #BEF264;
+        }
+        .biz-plan-card .p-big {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.35rem;
+            font-weight: 800;
+            color: #F3FAF6;
+            margin-bottom: 4px;
+        }
+        .biz-plan-card .p-small {
+            font-size: 0.84rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        /* Paso 5: Respaldo de la Empresa (barra de confianza en badges) */
+        .biz-trust-bar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 36px;
+            padding: 18px 14px;
+            background: rgba(4, 10, 8, 0.55);
+            border: 1px solid rgba(74, 222, 128, 0.16);
+            border-radius: var(--radius-card);
+        }
+        .biz-trust-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(16, 38, 28, 0.85);
+            border: 1px solid rgba(110, 231, 183, 0.28);
+            color: #D1FAE5;
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.84rem;
+            font-weight: 600;
+            padding: 9px 16px;
+            border-radius: var(--radius-pill);
+        }
+        .biz-trust-chip strong {
+            color: #4ADE80;
+        }
+
+        /* ----- NEGOCIO ----- */
+        .business-wrapper {
+            background: linear-gradient(135deg, #0E1F19 0%, #14281E 100%);
+            border: 1px solid rgba(74, 222, 128, 0.28);
+            border-radius: 26px;
+            padding: 52px 34px;
+        }
+        .business-header { text-align: center; max-width: 780px; margin: 0 auto 36px auto; }
+        .business-header h2 { font-size: clamp(1.7rem, 3.2vw, 2.3rem); color: #86EFAC; margin-bottom: 12px; }
+        .business-header p { color: var(--text-body); }
+
+        .purpose-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; margin-bottom: 34px; }
+        .purpose-card {
+            background: rgba(8, 14, 12, 0.45);
+            border: 1px solid rgba(74, 222, 128, 0.16);
+            padding: 24px 20px; border-radius: var(--radius-card); text-align: center;
+        }
+        .purpose-card .icon { font-size: 2.2rem; margin-bottom: 10px; display: inline-block; }
+        .purpose-card h3 { font-size: 1.15rem; margin-bottom: 8px; }
+        .purpose-card p { font-size: 0.9rem; color: var(--text-muted); }
+
+        .cta-business-box {
+            text-align: center;
+            background: rgba(74, 222, 128, 0.08);
+            border: 1px solid rgba(74, 222, 128, 0.35);
+            padding: 32px 24px; border-radius: var(--radius-card); max-width: 720px; margin: 0 auto;
+        }
+        .cta-business-box h3 { font-size: 1.32rem; margin-bottom: 10px; }
+        .cta-business-box p { color: var(--text-body); margin-bottom: 20px; }
+
+        /* ----- MODAL OSCURO ----- */
+        .modal-overlay {
+            position: fixed; inset: 0;
+            background: rgba(4, 9, 7, 0.85);
+            backdrop-filter: blur(8px);
+            display: none; justify-content: center; align-items: center;
+            z-index: 2500; padding: 16px;
+        }
+        .modal-overlay.open { display: flex; }
+
+        .modal-box {
+            background: #101E19;
+            color: var(--text-title);
+            padding: 32px 24px;
+            border-radius: var(--radius-card);
+            max-width: 460px; width: 100%;
+            text-align: center; position: relative;
+            border: 1px solid rgba(74, 222, 128, 0.38);
+        }
+        .modal-close {
+            position: absolute; top: 12px; right: 14px; width: 36px; height: 36px;
+            border-radius: 50%; border: none; background: rgba(255,255,255,0.12); color: var(--text-title);
+            font-size: 1.4rem; cursor: pointer;
+        }
+        .modal-form { display: flex; flex-direction: column; gap: 12px; text-align: left; margin-top: 18px; }
+        .form-group { display: flex; flex-direction: column; gap: 4px; }
+        .form-group label { font-size: 0.8rem; font-weight: 600; color: var(--text-body); }
+        .form-group input, .form-group select {
+            padding: 11px 13px; border: 1px solid rgba(74, 222, 128, 0.25);
+            border-radius: var(--radius-sm); font-size: 0.92rem;
+            background: #080E0C; color: var(--text-title); font-family: inherit;
+        }
+        .form-success-msg { display: none; color: #4ADE80; font-weight: 600; margin-top: 16px; font-size: 0.92rem; }
+
+        /* ----- FLOTANTES & FOOTER ----- */
+        .floating-controls {
+            position: fixed; bottom: 18px; right: 18px;
+            display: flex; flex-direction: column; gap: 10px; z-index: 1500; align-items: flex-end;
+        }
+        .btn-float-top {
+            width: 42px; height: 42px; background: #142620; color: var(--text-title);
+            border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            text-decoration: none; font-size: 1.15rem; border: 1px solid rgba(74, 222, 128, 0.28);
+        }
+        .btn-float-wa {
+            background: var(--accent-wa); color: #051A0E; padding: 11px 18px;
+            border-radius: var(--radius-pill); text-decoration: none; font-weight: 700; font-size: 0.86rem;
+        }
+
+        footer {
+            background: #050908; color: var(--text-muted); text-align: center;
+            padding: 38px 20px 84px 20px; font-size: 0.86rem; border-top: 1px solid rgba(74, 222, 128, 0.12);
+        }
+        footer a { color: #86EFAC; text-decoration: none; }
+        .disclaimer { font-size: 0.78rem; max-width: 820px; margin: 14px auto 0 auto; line-height: 1.5; }
+
+        @media (max-width: 991px) {
+            .hamburger-btn { display: flex; }
+            .nav-links {
+                position: fixed; top: var(--nav-height); left: -100%; width: 100%;
+                height: calc(100vh - var(--nav-height)); background: rgba(8, 14, 12, 0.98);
+                flex-direction: column; align-items: center; padding-top: 38px; gap: 24px;
+                transition: left 0.35s ease;
+            }
+            .nav-links.active { left: 0; }
+            .nav-links a { font-size: 1.1rem; font-weight: 600; }
+            .btn-wa-header { padding: 8px 14px; font-size: 0.78rem; }
+            .slider-arrow { display: none; }
+            .business-wrapper { padding: 34px 18px; }
+        }
+    </style>
+</head>
+<body id="inicio">
+
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+    <nav class="navbar" aria-label="Navegación principal">
+        <a href="#inicio" class="logo">HGW Latam <span>by DC pro</span></a>
+        <div class="nav-right">
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#tendencia">Productos</a></li>
+                <li><a href="#prevencion">Lo diferente</a></li>
+                <li><a href="#testimonios">Historias</a></li>
+                <li><a href="#combos">Combos</a></li>
+                <li><a href="#categorias">5 Líneas</a></li>
+                <li><a href="#negocio">Team Elite</a></li>
+                <li><a href="#simulador">Simulador</a></li>
+            </ul>
+            <a href="https://wa.me/573041222672?text=Hola%20Daniel,%20vengo%20de%20tu%20web%20(origen%3Dheader)%20y%20deseo%20asesor%C3%ADa." class="btn-wa-header" target="_blank" rel="noopener noreferrer">💬 WhatsApp</a>
+            <button class="hamburger-btn" id="hamburgerBtn" aria-label="Abrir menú" aria-expanded="false" aria-controls="navLinks">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <header class="hero-slider" id="heroSlider" aria-roledescription="carousel" aria-label="Presentación principal">
+        <button class="slider-arrow prev" id="prevSlide" aria-label="Anterior">‹</button>
+        <div class="slider-track" id="sliderTrack">
+            <div class="slide slide-1">
+                <span class="slide-kicker">Bienestar diario • HGW Colombia & Latam</span>
+                <h1>¿Cansada a diario aunque duermas tus horas?</h1>
+                <p>Mejora tu rutina de cuidado personal, descanso y energía con productos botánicos y de uso diario, pensados para toda tu familia.</p>
+                <div class="hero-actions">
+                    <a href="#tendencia" class="btn-slide-cta">Ver productos recomendados</a>
+                    <button type="button" class="btn-slide-ghost js-open-guide">Recibir catálogo 2026</button>
+                </div>
+            </div>
+            <div class="slide slide-2">
+                <span class="slide-kicker">Comunidad Team Elite</span>
+                <div class="hero-h2">Construye un ingreso flexible compartiendo bienestar.</div>
+                <p>Un sistema práctico y duplicable para vender desde casa con redes sociales, acompañamiento paso a paso y equipo activo.</p>
+                <div class="hero-actions">
+                    <a href="#negocio" class="btn-slide-cta">Conocer la oportunidad</a>
+                    <a href="https://wa.me/573041222672?text=Hola%20Daniel,%20quiero%20info%20del%20negocio%20Team%20Elite%20(origen%3Dhero_negocio)." class="btn-slide-ghost" target="_blank" rel="noopener noreferrer">Hablar por WhatsApp</a>
+                </div>
+            </div>
+        </div>
+        <button class="slider-arrow next" id="nextSlide" aria-label="Siguiente">›</button>
+        <div class="slider-controls">
+            <button class="slider-dot active" data-slide="0" aria-label="Ir a diapositiva 1"></button>
+            <button class="slider-dot" data-slide="1" aria-label="Ir a diapositiva 2"></button>
+        </div>
+    </header>
+
+    <!-- MARQUESINA HORIZONTAL CONTINUA -->
+    <div class="marquee-strip" aria-hidden="true">
+        <div class="marquee-track">
+            <span>Bienestar diario HGW</span><i class="marquee-dot"></i>
+            <span>Cuidado íntimo con anión</span><i class="marquee-dot"></i>
+            <span>Energía con arándanos azules</span><i class="marquee-dot"></i>
+            <span>Descanso con turmalina</span><i class="marquee-dot"></i>
+            <span>Comunidad Team Elite</span><i class="marquee-dot"></i>
+            <span>Bienestar diario HGW</span><i class="marquee-dot"></i>
+            <span>Cuidado íntimo con anión</span><i class="marquee-dot"></i>
+            <span>Energía con arándanos azules</span><i class="marquee-dot"></i>
+            <span>Descanso con turmalina</span><i class="marquee-dot"></i>
+            <span>Comunidad Team Elite</span><i class="marquee-dot"></i>
+        </div>
+    </div>
+
+    <!-- SEGUNDO TEXTO HORIZONTAL SEPARADO Y SIN NUMERACIÓN -->
+    <div class="h-parallax-wrap" aria-hidden="true">
+        <div class="h-parallax-track" id="hParallaxTrack">
+            <span class="h-parallax-pill">Energía</span>
+            <span class="h-parallax-pill">Descanso</span>
+            <span class="h-parallax-pill">Cuidado Íntimo</span>
+            <span class="h-parallax-pill">Team Elite</span>
+            <span class="h-parallax-pill">Bienestar Real</span>
+            <span class="h-parallax-pill">Energía</span>
+            <span class="h-parallax-pill">Descanso</span>
+            <span class="h-parallax-pill">Cuidado Íntimo</span>
+            <span class="h-parallax-pill">Team Elite</span>
+            <span class="h-parallax-pill">Bienestar Real</span>
+        </div>
+    </div>
+
+    <section class="split-intent-wrapper" aria-label="Elige tu camino">
+        <div class="split-intent-grid">
+            <div class="intent-card reveal-left">
+                <div>
+                    <h2>🛍️ Quiero productos para mí o mi familia</h2>
+                    <p>Explora los más solicitados según tu necesidad y pide asesoría directa.</p>
+                </div>
+                <a href="#tendencia" class="btn-buy">Explorar catálogo y combos</a>
+            </div>
+            <div class="intent-card business reveal-right">
+                <div>
+                    <h2>🚀 Quiero generar ingresos con Team Elite</h2>
+                    <p>Aprende a comercializar productos de consumo diario con plan de 10 días y soporte en vivo.</p>
+                </div>
+                <div style="display:flex; flex-direction:column; gap:10px;">
+                    <a href="#negocio" class="btn-buy">Ver cómo funciona el negocio</a>
+                    <a href="#simulador" class="btn-slide-ghost" style="text-align:center; padding:11px 18px;">📊 Ir al simulador de ganancias</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-block bg-dark-base" aria-label="Diferenciales">
+        <div class="container">
+            <div class="pillars-grid">
+                <div class="pillar-card reveal delay-1">
+                    <h3>🌿 Uso Diario y Práctico</h3>
+                    <p style="color: var(--text-muted);">Productos pensados para integrarse fácilmente en tu rutina: higiene, bebidas funcionales y cuidado personal.</p>
+                </div>
+                <div class="pillar-card reveal delay-2">
+                    <h3>🤝 Asesoría Personalizada</h3>
+                    <p style="color: var(--text-muted);">Te ayudamos a elegir el producto o combo adecuado según tu objetivo, sin compras innecesarias.</p>
+                </div>
+                <div class="pillar-card reveal delay-3">
+                    <h3>📲 Sistema Duplicable</h3>
+                    <p style="color: var(--text-muted);">Si deseas emprender, cuentas con guías claras, material visual y soporte de Comunidad Team Elite.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-block" id="tendencia" data-theme="all">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-tag" id="categoryTag">Alta Demanda • Todas las líneas</span>
+                <h2 class="section-title">Productos Más Solicitados</h2>
+                <p>Cada categoría cambia su tonalidad verde oscura y su acento para distinguirlas al instante.</p>
+            </div>
+
+            <div class="filter-bar reveal" role="tablist" aria-label="Filtrar productos por categoría">
+                <button class="filter-btn active" data-filter="all">Todos</button>
+                <button class="filter-btn" data-filter="intimo">Cuidado Íntimo</button>
+                <button class="filter-btn" data-filter="energia">Energía y Vista</button>
+                <button class="filter-btn" data-filter="descanso">Descanso y Bienestar</button>
+            </div>
+
+            <div class="products-grid-3" id="productsGrid">
                 <article class="product-card" data-category="intimo">
                     <div>
                         <div class="product-visual"><span class="emoji">🌸</span><span>Toallas de Día</span></div>
@@ -243,51 +1565,11 @@ new_products = """            <div class="products-grid-3" id="productsGrid">
                     </div>
                     <a href="https://wa.me/573041222672?text=Solicito%20Plantillas%20de%20Turmalina" class="btn-buy" target="_blank" rel="noopener noreferrer">Pedir por WhatsApp</a>
                 </article>
-            </div>"""
-assert old_products in html, "old_products not found"
-html = html.replace(old_products, new_products, 1)
-
-# 4. Actualizar sección #prevencion ("lo que nos hace diferentes") + descripciones originales + añadir #testimonios
-old_prev = """    <section class="section-block bg-dark-ciencia" id="prevencion">
-        <div class="container">
-            <div class="section-header reveal">
-                <span class="section-tag">Ingredientes Clave</span>
-                <h2 class="section-title">¿Por qué destacan nuestras líneas?</h2>
-                <p>Ingredientes de origen natural en formatos prácticos para tu rutina.</p>
-            </div>
-            <div class="science-grid">
-                <div class="science-card reveal-left delay-1">
-                    <div class="science-img" style="background-image: url('https://images.unsplash.com/photo-1518152006812-edab29b069ac?auto=format&fit=crop&w=800&q=80');">
-                        <div class="science-overlay">01 / Mineral natural</div>
-                    </div>
-                    <div class="science-body">
-                        <h3>Turmalina y Aniones</h3>
-                        <p>Presentes en jabones y plantillas para una experiencia sensorial de confort.</p>
-                    </div>
-                </div>
-                <div class="science-card reveal-scale delay-2">
-                    <div class="science-img" style="background-image: url('https://images.unsplash.com/photo-1498557850523-fd3d118b962e?auto=format&fit=crop&w=800&q=80');">
-                        <div class="science-overlay">02 / Antioxidantes naturales</div>
-                    </div>
-                    <div class="science-body">
-                        <h3>Arándanos Azules</h3>
-                        <p>Fuente natural de antocianinas en bebidas y caramelos funcionales.</p>
-                    </div>
-                </div>
-                <div class="science-card reveal-right delay-3">
-                    <div class="science-img" style="background-image: url('https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=800&q=80');">
-                        <div class="science-overlay">03 / Bebidas funcionales</div>
-                    </div>
-                    <div class="science-body">
-                        <h3>Ganoderma Lucidum</h3>
-                        <p>Bebidas gourmet de fácil preparación para tu día a día.</p>
-                    </div>
-                </div>
             </div>
         </div>
-    </section>"""
+    </section>
 
-new_prev = """    <section class="section-block bg-dark-ciencia" id="prevencion">
+    <section class="section-block bg-dark-ciencia" id="prevencion">
         <div class="container">
             <div class="section-header reveal">
                 <span class="section-tag">Enfoque Clínico y Preventivo</span>
@@ -357,12 +1639,483 @@ new_prev = """    <section class="section-block bg-dark-ciencia" id="prevencion"
                 </div>
             </div>
         </div>
-    </section>"""
-assert old_prev in html, "old_prev not found"
-html = html.replace(old_prev, new_prev, 1)
+    </section>
 
-with open("index-dark-v15.html", "w", encoding="utf-8") as f:
-    f.write(html)
+    <section class="section-block bg-dark-combos" id="combos">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-tag">Ahorro y Rutina</span>
+                <h2 class="section-title">Combos Recomendados</h2>
+                <p>Paquetes pensados para combinar productos complementarios.</p>
+            </div>
+            <div class="products-grid-3">
+                <div class="product-card reveal-scale delay-1" data-category="intimo">
+                    <div>
+                        <div class="product-visual"><span class="emoji">✨</span><span>Combo Cuidado Femenino</span></div>
+                        <div class="product-hook">Tu rutina íntima y de descanso completa.</div>
+                        <h3>Combo Salud Femenina</h3>
+                        <p>Toallas de Día, Protectores Diarios y Jabón de Turmalina.</p>
+                    </div>
+                    <a href="https://wa.me/573041222672?text=Hola%20Daniel,%20quiero%20info%20del%20Combo%20Salud%20Femenina%20(origen%3Dcombo_femenino)." class="btn-buy" target="_blank" rel="noopener noreferrer">Pedir Combo por WhatsApp</a>
+                </div>
+                <div class="product-card reveal-scale delay-2" data-category="energia">
+                    <div>
+                        <div class="product-visual"><span class="emoji">⚡</span><span>Combo Energía Diaria</span></div>
+                        <div class="product-hook">Para jornadas activas y frente a pantallas.</div>
+                        <h3>Combo Energía Diaria</h3>
+                        <p>Berry Coffee y caramelos BlueBerry Candy.</p>
+                    </div>
+                    <a href="https://wa.me/573041222672?text=Hola%20Daniel,%20quiero%20info%20del%20Combo%20Energ%C3%ADa%20Diaria%20(origen%3Dcombo_energia)." class="btn-buy" target="_blank" rel="noopener noreferrer">Pedir Combo por WhatsApp</a>
+                </div>
+                <div class="product-card reveal-scale delay-3" data-category="descanso">
+                    <div>
+                        <div class="product-visual"><span class="emoji">🌿</span><span>Combo Bienestar Diario</span></div>
+                        <div class="product-hook">Acompaña tu digestión y energía matutina.</div>
+                        <h3>Combo Refuerzo Diario</h3>
+                        <p>Ganoderma Coffee con Lactiberry para compartir en familia.</p>
+                    </div>
+                    <a href="https://wa.me/573041222672?text=Hola%20Daniel,%20quiero%20info%20del%20Combo%20Refuerzo%20Diario%20(origen%3Dcombo_refuerzo)." class="btn-buy" target="_blank" rel="noopener noreferrer">Pedir Combo por WhatsApp</a>
+                </div>
+            </div>
+        </div>
+    </section>
 
-print("index-dark-v15.html generado correctamente. Bytes:", len(html))
+    <section class="section-block bg-dark-lineas" id="categorias">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-tag">Explora por Línea</span>
+                <h2 class="section-title">Las 5 Líneas Principales HGW</h2>
+                <p>En escritorio se muestran en una sola línea horizontal; haz clic para filtrar.</p>
+            </div>
+            <div class="categories-5-row">
+                <a href="#tendencia" class="category-item-card reveal delay-1 js-set-filter" data-filter="energia">
+                    <div class="cat-icon-wrapper">☕</div>
+                    <h3>Alimentos & Bebidas</h3>
+                    <span>Ver energía</span>
+                </a>
+                <a href="#tendencia" class="category-item-card reveal delay-2 js-set-filter" data-filter="intimo">
+                    <div class="cat-icon-wrapper">🧴</div>
+                    <h3>Higiene Personal</h3>
+                    <span>Ver cuidado</span>
+                </a>
+                <a href="#tendencia" class="category-item-card reveal delay-3 js-set-filter" data-filter="descanso">
+                    <div class="cat-icon-wrapper">✨</div>
+                    <h3>Belleza & Skin Care</h3>
+                    <span>Ver bienestar</span>
+                </a>
+                <a href="#tendencia" class="category-item-card reveal delay-4 js-set-filter" data-filter="energia">
+                    <div class="cat-icon-wrapper">🌿</div>
+                    <h3>Suplementos</h3>
+                    <span>Ver energía</span>
+                </a>
+                <a href="#tendencia" class="category-item-card reveal delay-5 js-set-filter" data-filter="descanso">
+                    <div class="cat-icon-wrapper">🏡</div>
+                    <h3>Bienestar & Hogar</h3>
+                    <span>Ver descanso</span>
+                </a>
+            </div>
+        </div>
+    </section>
 
+    <section class="section-block bg-dark-base" id="negocio">
+        <div class="container">
+            <div class="business-wrapper reveal-scale">
+
+                <!-- 1. GANCHO DE CURIOSIDAD -->
+                <div class="biz-hook-banner">
+                    <span class="biz-hook-kicker">¿Y si tu consumo diario te pagara?</span>
+                    <h2>Convierte lo que ya usas cada día en <span>ingresos reales</span></h2>
+                    <p>Descubre el modelo que ya está permitiendo a cientos de familias generar dinero extra sin dejar su casa.</p>
+                </div>
+
+                <!-- 2. CIFRAS DE IMPACTO: DESCUENTOS, VIAJES Y AUTO 0 KM -->
+                <div class="biz-big-stats">
+                    <div class="biz-stat-hero reveal delay-1">
+                        <div class="stat-val">30% – 52%</div>
+                        <div class="stat-lbl">De descuento y ganancia</div>
+                    </div>
+                    <div class="biz-stat-hero lime reveal delay-2">
+                        <div class="stat-val">Viajes ✈</div>
+                        <div class="stat-lbl">Internacionales gratis</div>
+                    </div>
+                    <div class="biz-stat-hero reveal delay-3">
+                        <div class="stat-val">Auto 0 km</div>
+                        <div class="stat-lbl">Por metas de equipo</div>
+                    </div>
+                </div>
+
+                <!-- 3. ESTILO DE VIDA: REMOTO + INGRESOS PASIVOS -->
+                <div class="biz-lifestyle-row reveal">
+                    <div class="biz-life-pill">
+                        <span class="icon">💻</span>
+                        <span>Trabaja 100% remoto desde cualquier lugar</span>
+                    </div>
+                    <div class="biz-life-pill">
+                        <span class="icon">⏳</span>
+                        <span>Ingresos pasivos que no dependen de tu tiempo todo el día</span>
+                    </div>
+                </div>
+
+                <!-- 4. CARACTERÍSTICAS DEL PLAN (4 CARDS LIMPIAS) -->
+                <div class="biz-sub-label">Por qué este plan es diferente</div>
+                <div class="biz-plan-grid reveal">
+                    <div class="biz-plan-card">
+                        <div class="p-big">1 sola línea</div>
+                        <div class="p-small">Construyes para siempre</div>
+                    </div>
+                    <div class="biz-plan-card">
+                        <div class="p-big">0 puntos perdidos</div>
+                        <div class="p-small">Tu volumen se acumula</div>
+                    </div>
+                    <div class="biz-plan-card">
+                        <div class="p-big">$20 USD / mes</div>
+                        <div class="p-small">Activación mensual</div>
+                    </div>
+                    <div class="biz-plan-card">
+                        <div class="p-big">Ganas arriba</div>
+                        <div class="p-small">También por tu patrocinador</div>
+                    </div>
+                </div>
+
+                <!-- 5. RESPALDO DE LA EMPRESA (BADGES DE CONFIANZA) -->
+                <div class="biz-sub-label">Respaldo y legalidad</div>
+                <div class="biz-trust-bar reveal">
+                    <span class="biz-trust-chip"><strong>+30 años</strong> en el mercado</span>
+                    <span class="biz-trust-chip"><strong>+70 países</strong></span>
+                    <span class="biz-trust-chip"><strong>Oficinas propias</strong> en Colombia</span>
+                    <span class="biz-trust-chip">Registro <strong>INVIMA</strong></span>
+                    <span class="biz-trust-chip">Negocio <strong>100% legal</strong></span>
+                </div>
+
+                <!-- SIMULADOR INTERACTIVO -->
+                <div class="biz-sim-box reveal" id="simulador" style="scroll-margin-top: 92px;">
+                    <div class="biz-sim-header">
+                        <h3>Simulador rápido de ahorro y margen (30% – 52%)</h3>
+                        <p>Mueve la barra para ver tu diferencia frente al precio público.</p>
+                    </div>
+                    <div class="biz-sim-controls">
+                        <label for="bizAmountRange">Valor mensual a precio público: <strong id="bizAmountLabel">$300.000 COP</strong></label>
+                        <input type="range" id="bizAmountRange" class="biz-sim-range" min="100000" max="2000000" step="50000" value="300000">
+                    </div>
+                    <div class="biz-table-wrap">
+                        <table class="biz-compare-table" aria-label="Comparativa de ahorro entre precio público, 30% y 52%">
+                            <thead>
+                                <tr>
+                                    <th>Nivel / Modalidad</th>
+                                    <th>Precio que Pagas</th>
+                                    <th>Tu Ahorro / Margen</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Precio Público</td>
+                                    <td id="tblPublic">$300.000</td>
+                                    <td>$0</td>
+                                </tr>
+                                <tr>
+                                    <td>Con 30% de Descuento</td>
+                                    <td class="highlight-30" id="tblPay30">$210.000</td>
+                                    <td class="highlight-30" id="tblSave30">$90.000</td>
+                                </tr>
+                                <tr>
+                                    <td>Con 52% de Descuento</td>
+                                    <td class="highlight-52" id="tblPay52">$144.000</td>
+                                    <td class="highlight-52" id="tblSave52">$156.000</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="biz-sim-divider"></div>
+
+                    <!-- SIMULADOR DE SOCIOS MÁSTER -->
+                    <div class="biz-partner-header">
+                        <h3>Simulador de Ganancias como Empresario Máster</h3>
+                        <p>Desliza la barra para ver tu estimado según los socios Máster mensuales.</p>
+                    </div>
+
+                    <div class="biz-partner-meta">
+                        <span class="biz-partner-pill">Membresía Máster: <strong>600 BV</strong></span>
+                        <span class="biz-partner-pill">Factor de cálculo: <strong>$4.200 COP</strong></span>
+                    </div>
+
+                    <div class="biz-sim-controls">
+                        <label for="partnerCountRange">Socios Máster mensuales: <strong id="partnerCountLabel">3 socios</strong></label>
+                        <input type="range" id="partnerCountRange" class="biz-sim-range" min="1" max="30" step="1" value="3">
+                    </div>
+
+                    <div class="biz-bonuses-grid">
+                        <div class="biz-bonus-card">
+                            <div class="b-title">Bono de Inicio</div>
+                            <div class="b-val" id="bonusInicioVal">$756.000</div>
+                            <div class="b-sub" id="bonusInicioSub">$252.000 por socio</div>
+                        </div>
+                        <div class="biz-bonus-card">
+                            <div class="b-title">Bono de Equipo</div>
+                            <div class="b-val" id="bonusEquipoVal">$37.800</div>
+                            <div class="b-sub" id="bonusEquipoSub">$12.600 por socio</div>
+                        </div>
+                    </div>
+
+                    <div class="biz-partner-total">
+                        <div class="t-lbl">Total estimado por socios</div>
+                        <div class="t-val" id="bonusTotalVal">$793.800 COP</div>
+                        <div class="t-note">Estimado referencial calculado sobre membresía Máster de 600 BV y factor de $4.200 COP.</div>
+                    </div>
+
+                    <div class="biz-grand-total">
+                        <div class="g-lbl">Total ganado combinado (Ventas + Socios)</div>
+                        <div class="g-val" id="grandCombinedVal">$949.800 COP</div>
+                        <div class="g-breakdown">
+                            <span>Ventas (52%): <strong id="grandSalesPart">$156.000</strong></span>
+                            <span>+</span>
+                            <span>Socios: <strong id="grandPartnersPart">$793.800</strong></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="cta-business-box reveal">
+                    <h3>¿Quieres ver cómo empezar hoy?</h3>
+                    <p>Te envío el plan de inicio y cómo activar tus descuentos del 30% al 52%.</p>
+                    <a href="https://wa.me/573041222672?text=Hola%20Daniel,%20quiero%20conocer%20la%20oportunidad%20Team%20Elite%20y%20los%20descuentos%20del%2030%25%20al%2052%25%20(origen%3Dnegocio_cte)." class="btn-buy" style="display:inline-block; padding: 15px 34px;" target="_blank" rel="noopener noreferrer">Hablar con Daniel Currea por WhatsApp</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="floating-controls">
+        <a href="#inicio" class="btn-float-top" aria-label="Volver al inicio">↑</a>
+        <a href="https://wa.me/573041222672?text=Hola%20Daniel,%20vengo%20de%20tu%20web%20(origen%3Dflotante)%20y%20quiero%20asesor%C3%ADa." class="btn-float-wa" target="_blank" rel="noopener noreferrer">💬 Asesoría</a>
+    </div>
+
+    <div class="modal-overlay" id="guideModal" role="dialog" aria-modal="true" aria-labelledby="guideModalTitle">
+        <div class="modal-box">
+            <button type="button" class="modal-close" id="closeModal" aria-label="Cerrar ventana">&times;</button>
+            <div style="font-size: 2.5rem; margin-bottom: 10px;">🎁</div>
+            <h3 id="guideModalTitle">Recibe el Catálogo Digital 2026</h3>
+            <p style="font-size: 0.9rem; color: var(--text-muted);">Déjanos tus datos y te enviamos la información por WhatsApp.</p>
+            <form id="leadForm" class="modal-form">
+                <div class="form-group">
+                    <label for="form-nombre">Nombre completo</label>
+                    <input type="text" id="form-nombre" name="nombre" required placeholder="Ej. Laura Gómez">
+                </div>
+                <div class="form-group">
+                    <label for="form-interes">¿Qué te interesa más?</label>
+                    <select id="form-interes" name="interes" required>
+                        <option value="Productos y Combos">Productos y Combos para mí</option>
+                        <option value="Oportunidad Team Elite">Generar ingresos con Team Elite</option>
+                        <option value="Ambos">Ambos (Bienestar y Negocio)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="form-whatsapp">WhatsApp (con indicativo)</label>
+                    <input type="tel" id="form-whatsapp" name="whatsapp" required placeholder="Ej. +57 300 0000000">
+                </div>
+                <button type="submit" class="btn-buy">Solicitar por WhatsApp</button>
+            </form>
+            <div id="formSuccess" class="form-success-msg">
+                <p>¡Listo! Tus datos quedaron guardados. Si WhatsApp no se abrió automáticamente:</p>
+                <a id="fallbackWaLink" href="#" class="btn-buy" style="margin-top: 12px;" target="_blank" rel="noopener noreferrer">Abrir WhatsApp ahora</a>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2026 HGW Latam by DC pro — Comunidad Team Elite. Distribuidor independiente.</p>
+        <p style="margin-top: 8px;">Contacto directo: <a href="https://wa.me/573041222672" target="_blank" rel="noopener noreferrer">+57 304 1222672</a></p>
+        <p class="disclaimer">Aviso: Los productos presentados son artículos de bienestar, higiene y consumo diario; no sustituyen diagnóstico, tratamiento ni asesoría médica profesional. Los resultados de negocio dependen de la dedicación y constancia de cada persona.</p>
+    </footer>
+
+    <script>
+        /* ----- 1. BARRA DE PROGRESO + PARALLAX HORIZONTAL SUAVE ACOTADO ----- */
+        const scrollProgress = document.getElementById('scrollProgress');
+        const hParallaxTrack = document.getElementById('hParallaxTrack');
+
+        window.addEventListener('scroll', () => {
+            const scrollTop = window.scrollY;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            scrollProgress.style.width = `${docHeight > 0 ? (scrollTop / docHeight) * 100 : 0}%`;
+
+            if (hParallaxTrack) {
+                const offset = -((scrollTop * 0.35) % 680);
+                hParallaxTrack.style.transform = `translateX(${offset}px)`;
+            }
+        }, { passive: true });
+
+        /* ----- 2. REVELADO VERTICAL Y HORIZONTAL CON INTERSECTION OBSERVER ----- */
+        const revealEls = document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale');
+        if ('IntersectionObserver' in window) {
+            const observer = new IntersectionObserver((entries, obs) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        obs.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.1, rootMargin: '0px 0px -24px 0px' });
+            revealEls.forEach(el => observer.observe(el));
+        } else {
+            revealEls.forEach(el => el.classList.add('is-visible'));
+        }
+
+        /* ----- 3. MENÚ HAMBURGUESA ----- */
+        const hamburgerBtn = document.getElementById('hamburgerBtn');
+        const navLinks = document.getElementById('navLinks');
+        function closeMobileMenu() {
+            hamburgerBtn.classList.remove('active');
+            navLinks.classList.remove('active');
+            hamburgerBtn.setAttribute('aria-expanded', 'false');
+        }
+        hamburgerBtn.addEventListener('click', () => {
+            const isOpen = navLinks.classList.toggle('active');
+            hamburgerBtn.classList.toggle('active', isOpen);
+            hamburgerBtn.setAttribute('aria-expanded', String(isOpen));
+        });
+        document.querySelectorAll('.nav-links a').forEach(link => link.addEventListener('click', closeMobileMenu));
+
+        /* ----- 4. HERO SLIDER ----- */
+        const sliderTrack = document.getElementById('sliderTrack');
+        const dots = document.querySelectorAll('.slider-dot');
+        const heroSlider = document.getElementById('heroSlider');
+        let currentSlide = 0;
+        function goToSlide(index) {
+            currentSlide = (index + 2) % 2;
+            sliderTrack.style.transform = `translateX(-${currentSlide * 50}%)`;
+            dots.forEach((dot, i) => dot.classList.toggle('active', i === currentSlide));
+        }
+        document.getElementById('prevSlide').addEventListener('click', () => goToSlide(currentSlide - 1));
+        document.getElementById('nextSlide').addEventListener('click', () => goToSlide(currentSlide + 1));
+        dots.forEach(dot => dot.addEventListener('click', () => goToSlide(Number(dot.dataset.slide))));
+        let autoSlide = setInterval(() => goToSlide(currentSlide + 1), 8000);
+        heroSlider.addEventListener('mouseenter', () => clearInterval(autoSlide));
+        heroSlider.addEventListener('mouseleave', () => { autoSlide = setInterval(() => goToSlide(currentSlide + 1), 8000); });
+
+        /* ----- 5. FILTROS + CAMBIO DE TONALIDAD VERDE OSCURA ----- */
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const productCards = document.querySelectorAll('#productsGrid .product-card');
+        const productsSection = document.getElementById('tendencia');
+        const categoryTag = document.getElementById('categoryTag');
+        const tagLabels = {
+            all: 'Alta Demanda • Todas las líneas',
+            intimo: 'Categoría • Cuidado Íntimo',
+            energia: 'Categoría • Energía y Vista',
+            descanso: 'Categoría • Descanso y Bienestar'
+        };
+        function applyFilter(filterValue) {
+            filterBtns.forEach(btn => btn.classList.toggle('active', btn.dataset.filter === filterValue));
+            productsSection.dataset.theme = filterValue;
+            categoryTag.textContent = tagLabels[filterValue] || tagLabels.all;
+            productCards.forEach(card => {
+                const match = filterValue === 'all' || card.dataset.category === filterValue;
+                card.classList.toggle('hidden', !match);
+                if (match) card.classList.add('is-visible');
+            });
+        }
+        filterBtns.forEach(btn => btn.addEventListener('click', () => applyFilter(btn.dataset.filter)));
+        document.querySelectorAll('.js-set-filter').forEach(link => link.addEventListener('click', () => applyFilter(link.dataset.filter)));
+
+        /* ----- 6. MODAL ----- */
+        const modal = document.getElementById('guideModal');
+        const closeModalBtn = document.getElementById('closeModal');
+        const form = document.getElementById('leadForm');
+        const successDiv = document.getElementById('formSuccess');
+        const fallbackWaLink = document.getElementById('fallbackWaLink');
+        let modalShownOnce = false;
+        function openModal() {
+            modal.classList.add('open');
+            modalShownOnce = true;
+            document.getElementById('form-nombre').focus();
+        }
+        function closeModal() { modal.classList.remove('open'); }
+        document.querySelectorAll('.js-open-guide').forEach(btn => btn.addEventListener('click', openModal));
+        closeModalBtn.addEventListener('click', closeModal);
+        modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && modal.classList.contains('open')) closeModal(); });
+        document.addEventListener('mouseleave', (e) => { if (e.clientY < 8 && !modalShownOnce) openModal(); });
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const nombre = document.getElementById('form-nombre').value.trim();
+            const interes = document.getElementById('form-interes').value;
+            const whatsapp = document.getElementById('form-whatsapp').value.trim();
+            try {
+                const leads = JSON.parse(localStorage.getItem('hgw_dc_leads') || '[]');
+                leads.push({ nombre, interes, whatsapp, fecha: new Date().toISOString() });
+                localStorage.setItem('hgw_dc_leads', JSON.stringify(leads));
+            } catch (_) {}
+            const mensaje = `Hola Daniel, me registré en tu web (origen=modal_catalogo). Mi nombre es ${nombre}, mi WhatsApp es ${whatsapp} y me interesa: ${interes}.`;
+            const waUrl = `https://wa.me/573041222672?text=${encodeURIComponent(mensaje)}`;
+            fallbackWaLink.href = waUrl;
+            form.style.display = 'none';
+            successDiv.style.display = 'block';
+            window.open(waUrl, '_blank', 'noopener,noreferrer');
+        });
+
+        /* ----- 7 & 8. SIMULADORES SINCRONIZADOS (VENTAS + SOCIOS MÁSTER) ----- */
+        const bizRange = document.getElementById('bizAmountRange');
+        const partnerRange = document.getElementById('partnerCountRange');
+        if (bizRange || partnerRange) {
+            const fmtCOP = (val) => '$' + Math.round(val).toLocaleString('es-CO');
+            const COP_FACTOR = 4200;
+            // Bono de inicio: 60 BV * $4.200 COP por paquete Máster
+            // Bono de equipo: 60 BV * 5% * $4.200 COP por paquete Máster
+            const inicioUnit = 60 * COP_FACTOR;
+            const equipoUnit = 60 * 0.05 * COP_FACTOR;
+
+            let currentSalesGain = 0;
+            let currentPartnersTotal = 0;
+
+            const updateCombinedTotal = () => {
+                const salesEl = document.getElementById('grandSalesPart');
+                const partnersEl = document.getElementById('grandPartnersPart');
+                const combinedEl = document.getElementById('grandCombinedVal');
+                if (salesEl && partnersEl && combinedEl) {
+                    salesEl.textContent = fmtCOP(currentSalesGain);
+                    partnersEl.textContent = fmtCOP(currentPartnersTotal);
+                    combinedEl.textContent = `${fmtCOP(currentSalesGain + currentPartnersTotal)} COP`;
+                }
+            };
+
+            const updateSalesSim = () => {
+                if (!bizRange) return;
+                const pub = Number(bizRange.value);
+                const save30 = pub * 0.30;
+                const save52 = pub * 0.52;
+                currentSalesGain = save52;
+                document.getElementById('bizAmountLabel').textContent = fmtCOP(pub) + ' COP';
+                document.getElementById('tblPublic').textContent = fmtCOP(pub);
+                document.getElementById('tblPay30').textContent = fmtCOP(pub - save30);
+                document.getElementById('tblSave30').textContent = fmtCOP(save30);
+                document.getElementById('tblPay52').textContent = fmtCOP(pub - save52);
+                document.getElementById('tblSave52').textContent = fmtCOP(save52);
+                updateCombinedTotal();
+            };
+
+            const updatePartnerSim = () => {
+                if (!partnerRange) return;
+                const count = Number(partnerRange.value);
+                const inicioTotal = inicioUnit * count;
+                const equipoTotal = equipoUnit * count;
+                currentPartnersTotal = inicioTotal + equipoTotal;
+
+                document.getElementById('partnerCountLabel').textContent = count === 1 ? '1 socio' : `${count} socios`;
+                document.getElementById('bonusInicioVal').textContent = fmtCOP(inicioTotal);
+                document.getElementById('bonusInicioSub').textContent = `${fmtCOP(inicioUnit)} por socio`;
+                document.getElementById('bonusEquipoVal').textContent = fmtCOP(equipoTotal);
+                document.getElementById('bonusEquipoSub').textContent = `${fmtCOP(equipoUnit)} por socio`;
+                document.getElementById('bonusTotalVal').textContent = `${fmtCOP(currentPartnersTotal)} COP`;
+                updateCombinedTotal();
+            };
+
+            if (bizRange) {
+                bizRange.addEventListener('input', updateSalesSim);
+                updateSalesSim();
+            }
+            if (partnerRange) {
+                partnerRange.addEventListener('input', updatePartnerSim);
+                updatePartnerSim();
+            }
+        }
+    </script>
+</body>
+</html>
