@@ -686,6 +686,501 @@
             .category-item-card { flex: 0 0 175px; scroll-snap-align: start; }
         }
 
+        /* ----- MÉTRICAS DE NEGOCIO (PROFUNDIDAD + BRILLOS VERDES) ----- */
+        .biz-metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 16px;
+            margin-bottom: 28px;
+        }
+        .biz-metric-card {
+            background: linear-gradient(160deg, rgba(16, 38, 28, 0.92), rgba(5, 12, 9, 0.96));
+            border: 1px solid rgba(74, 222, 128, 0.34);
+            border-radius: var(--radius-card);
+            padding: 22px 18px;
+            text-align: center;
+            box-shadow: 0 16px 34px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(167, 243, 208, 0.2);
+            transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+        }
+        .biz-metric-card:hover {
+            transform: translateY(-5px);
+            border-color: #4ADE80;
+            box-shadow: 0 22px 44px rgba(0, 0, 0, 0.78), 0 0 24px rgba(74, 222, 128, 0.18);
+        }
+        .biz-metric-num {
+            font-family: 'Outfit', sans-serif;
+            font-size: clamp(1.65rem, 3vw, 2.35rem);
+            font-weight: 800;
+            line-height: 1.1;
+            color: #4ADE80;
+            text-shadow: 0 0 20px rgba(74, 222, 128, 0.38);
+            margin-bottom: 6px;
+        }
+        .biz-metric-card.lime .biz-metric-num {
+            color: #BEF264;
+            text-shadow: 0 0 20px rgba(190, 242, 100, 0.32);
+        }
+        .biz-metric-label {
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.92rem;
+            font-weight: 700;
+            color: var(--text-title);
+            margin-bottom: 6px;
+        }
+        .biz-metric-desc {
+            font-size: 0.84rem;
+            color: var(--text-muted);
+            line-height: 1.45;
+        }
+        .biz-perks-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 14px;
+            margin-bottom: 32px;
+        }
+        .biz-perk-item {
+            background: rgba(5, 11, 9, 0.72);
+            border: 1px solid rgba(110, 231, 183, 0.22);
+            border-radius: var(--radius-sm);
+            padding: 15px 18px;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            font-size: 0.9rem;
+            color: var(--text-body);
+            box-shadow: inset 0 1px 0 rgba(167, 243, 208, 0.1);
+        }
+        .biz-perk-badge {
+            flex-shrink: 0;
+            background: rgba(74, 222, 128, 0.16);
+            color: #86EFAC;
+            border: 1px solid rgba(74, 222, 128, 0.35);
+            font-family: 'Outfit', sans-serif;
+            font-weight: 800;
+            font-size: 0.78rem;
+            padding: 4px 10px;
+            border-radius: var(--radius-pill);
+        }
+
+        /* ----- SIMULADOR / TABLA DE AHORRO (30% - 52%) ----- */
+        .biz-sim-box {
+            background: rgba(4, 10, 8, 0.85);
+            border: 1px solid rgba(74, 222, 128, 0.32);
+            border-radius: var(--radius-card);
+            padding: 26px 22px;
+            margin-bottom: 30px;
+            box-shadow: 0 18px 36px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(167, 243, 208, 0.14);
+        }
+        .biz-sim-header {
+            text-align: center;
+            margin-bottom: 18px;
+        }
+        .biz-sim-header h3 {
+            font-size: 1.2rem;
+            color: #A7F3D0;
+            margin-bottom: 6px;
+        }
+        .biz-sim-header p {
+            font-size: 0.86rem;
+            color: var(--text-muted);
+        }
+        .biz-sim-controls {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        .biz-sim-controls label {
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.92rem;
+            color: var(--text-title);
+        }
+        .biz-sim-range {
+            width: min(100%, 420px);
+            accent-color: #4ADE80;
+            cursor: pointer;
+        }
+        .biz-table-wrap {
+            overflow-x: auto;
+        }
+        .biz-compare-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 480px;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+        .biz-compare-table th,
+        .biz-compare-table td {
+            padding: 13px 14px;
+            border-bottom: 1px solid rgba(74, 222, 128, 0.16);
+        }
+        .biz-compare-table th {
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+            color: #86EFAC;
+            background: rgba(74, 222, 128, 0.08);
+            text-transform: uppercase;
+            font-size: 0.78rem;
+            letter-spacing: 0.05em;
+        }
+        .biz-compare-table td.highlight-30 {
+            color: #A7F3D0;
+            font-weight: 700;
+        }
+        .biz-compare-table td.highlight-52 {
+            color: #BEF264;
+            font-weight: 800;
+            font-size: 0.98rem;
+        }
+
+
+        /* ----- SIMULADOR DE SOCIOS MÁSTER (BONO INICIO, EQUIPO Y RESIDUAL) ----- */
+        .biz-sim-divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(74, 222, 128, 0.32), transparent);
+            margin: 30px 0;
+        }
+        .biz-partner-header {
+            text-align: center;
+            margin-bottom: 18px;
+        }
+        .biz-partner-header h3 {
+            font-size: 1.22rem;
+            color: #BEF264;
+            margin-bottom: 6px;
+        }
+        .biz-partner-header p {
+            font-size: 0.86rem;
+            color: var(--text-muted);
+        }
+        .biz-partner-meta {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        .biz-partner-pill {
+            background: rgba(74, 222, 128, 0.08);
+            border: 1px solid rgba(110, 231, 183, 0.25);
+            color: #D1FAE5;
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 6px 14px;
+            border-radius: var(--radius-pill);
+        }
+        .biz-partner-pill strong {
+            color: #4ADE80;
+        }
+        .biz-bonuses-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px;
+            margin-bottom: 18px;
+        }
+        @media (max-width: 680px) {
+            .biz-bonuses-grid { grid-template-columns: 1fr; }
+        }
+        .biz-bonus-card {
+            background: rgba(10, 24, 18, 0.9);
+            border: 1px solid rgba(74, 222, 128, 0.28);
+            border-top: 3px solid #4ADE80;
+            border-radius: var(--radius-sm);
+            padding: 18px 14px;
+            text-align: center;
+        }
+        .biz-bonus-card .b-pct {
+            display: inline-block;
+            background: rgba(74, 222, 128, 0.14);
+            color: #86EFAC;
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.72rem;
+            font-weight: 700;
+            padding: 3px 10px;
+            border-radius: var(--radius-pill);
+            margin-bottom: 8px;
+        }
+        .biz-bonus-card .b-title {
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.92rem;
+            font-weight: 700;
+            color: var(--text-title);
+            margin-bottom: 6px;
+        }
+        .biz-bonus-card .b-val {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: #4ADE80;
+        }
+        .biz-bonus-card .b-sub {
+            font-size: 0.76rem;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+        .biz-partner-total {
+            background: linear-gradient(135deg, rgba(16, 48, 32, 0.95), rgba(6, 16, 12, 0.98));
+            border: 1px solid rgba(190, 242, 100, 0.48);
+            border-radius: var(--radius-card);
+            padding: 20px 18px;
+            text-align: center;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
+        }
+        .biz-partner-total .t-lbl {
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.82rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: #D9F99D;
+            margin-bottom: 4px;
+        }
+        .biz-partner-total .t-val {
+            font-family: 'Outfit', sans-serif;
+            font-size: clamp(1.7rem, 3.5vw, 2.3rem);
+            font-weight: 800;
+            color: #BEF264;
+            text-shadow: 0 0 20px rgba(190, 242, 100, 0.3);
+        }
+        .biz-partner-total .t-note {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            margin-top: 6px;
+        }
+        .biz-grand-total {
+            margin-top: 22px;
+            background: linear-gradient(135deg, rgba(22, 163, 74, 0.2), rgba(10, 28, 20, 0.96));
+            border: 1px solid rgba(74, 222, 128, 0.52);
+            border-radius: var(--radius-card);
+            padding: 22px 20px;
+            text-align: center;
+            box-shadow: 0 14px 32px rgba(0, 0, 0, 0.6), 0 0 24px rgba(74, 222, 128, 0.14);
+        }
+        .biz-grand-total .g-lbl {
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.84rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: #86EFAC;
+            margin-bottom: 6px;
+        }
+        .biz-grand-total .g-val {
+            font-family: 'Outfit', sans-serif;
+            font-size: clamp(1.85rem, 3.8vw, 2.55rem);
+            font-weight: 800;
+            color: #4ADE80;
+            text-shadow: 0 0 22px rgba(74, 222, 128, 0.35);
+            line-height: 1.1;
+        }
+        .biz-grand-total .g-breakdown {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px 22px;
+            margin-top: 10px;
+            font-size: 0.86rem;
+            color: var(--text-body);
+        }
+        .biz-grand-total .g-breakdown strong {
+            color: #BEF264;
+        }
+
+        /* ----- NEGOCIO REDISEÑADO (ESCANEABLE, POR BLOQUES VISUALES) ----- */
+        .biz-hook-banner {
+            text-align: center;
+            max-width: 780px;
+            margin: 0 auto 38px auto;
+        }
+        .biz-hook-kicker {
+            display: inline-block;
+            background: rgba(190, 242, 100, 0.14);
+            color: #BEF264;
+            border: 1px solid rgba(190, 242, 100, 0.38);
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+            font-size: 0.76rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            padding: 6px 16px;
+            border-radius: var(--radius-pill);
+            margin-bottom: 14px;
+        }
+        .biz-hook-banner h2 {
+            font-size: clamp(1.8rem, 3.6vw, 2.6rem);
+            font-weight: 800;
+            color: #F3FAF6;
+            line-height: 1.18;
+            margin-bottom: 12px;
+        }
+        .biz-hook-banner h2 span {
+            color: #4ADE80;
+            text-shadow: 0 0 22px rgba(74, 222, 128, 0.35);
+        }
+        .biz-hook-banner p {
+            color: var(--text-muted);
+            font-size: 1.02rem;
+            max-width: 620px;
+            margin: 0 auto;
+        }
+
+        /* Paso 2: Cifras grandes + Viajes/Auto (fila limpia de alto impacto) */
+        .biz-big-stats {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 16px;
+            margin-bottom: 18px;
+        }
+        @media (max-width: 768px) {
+            .biz-big-stats { grid-template-columns: 1fr; }
+        }
+        .biz-stat-hero {
+            background: linear-gradient(160deg, rgba(16, 42, 30, 0.94), rgba(4, 11, 8, 0.98));
+            border: 1px solid rgba(74, 222, 128, 0.38);
+            border-radius: var(--radius-card);
+            padding: 28px 18px;
+            text-align: center;
+            box-shadow: 0 18px 36px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(167, 243, 208, 0.2);
+            transition: transform 0.25s ease, border-color 0.25s ease;
+        }
+        .biz-stat-hero:hover {
+            transform: translateY(-4px);
+            border-color: #4ADE80;
+        }
+        .biz-stat-hero .stat-val {
+            font-family: 'Outfit', sans-serif;
+            font-size: clamp(2rem, 4vw, 2.7rem);
+            font-weight: 800;
+            line-height: 1.05;
+            color: #4ADE80;
+            text-shadow: 0 0 22px rgba(74, 222, 128, 0.4);
+            margin-bottom: 6px;
+        }
+        .biz-stat-hero.lime .stat-val {
+            color: #BEF264;
+            text-shadow: 0 0 22px rgba(190, 242, 100, 0.35);
+        }
+        .biz-stat-hero .stat-lbl {
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.92rem;
+            font-weight: 700;
+            color: var(--text-title);
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        /* Paso 3: Estilo de vida (2 pills horizontales compactas) */
+        .biz-lifestyle-row {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px;
+            margin-bottom: 38px;
+        }
+        @media (max-width: 680px) {
+            .biz-lifestyle-row { grid-template-columns: 1fr; }
+        }
+        .biz-life-pill {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            background: rgba(74, 222, 128, 0.08);
+            border: 1px solid rgba(110, 231, 183, 0.28);
+            border-radius: var(--radius-pill);
+            padding: 14px 22px;
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.96rem;
+            font-weight: 700;
+            color: #E7FFF3;
+            text-align: center;
+        }
+        .biz-life-pill .icon {
+            font-size: 1.25rem;
+        }
+
+        /* Subtítulos de bloque minimalistas */
+        .biz-sub-label {
+            text-align: center;
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.78rem;
+            font-weight: 800;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: #86EFAC;
+            margin-bottom: 16px;
+        }
+
+        /* Paso 4: Características del Plan (4 chips ultra-concisos) */
+        .biz-plan-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 14px;
+            margin-bottom: 36px;
+        }
+        @media (max-width: 900px) {
+            .biz-plan-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        }
+        @media (max-width: 500px) {
+            .biz-plan-grid { grid-template-columns: 1fr; }
+        }
+        .biz-plan-card {
+            background: rgba(5, 12, 9, 0.78);
+            border: 1px solid rgba(74, 222, 128, 0.25);
+            border-top: 3px solid #4ADE80;
+            border-radius: var(--radius-sm);
+            padding: 20px 14px;
+            text-align: center;
+            transition: transform 0.25s ease, border-color 0.25s ease;
+        }
+        .biz-plan-card:hover {
+            transform: translateY(-3px);
+            border-color: #BEF264;
+        }
+        .biz-plan-card .p-big {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.35rem;
+            font-weight: 800;
+            color: #F3FAF6;
+            margin-bottom: 4px;
+        }
+        .biz-plan-card .p-small {
+            font-size: 0.84rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        /* Paso 5: Respaldo de la Empresa (barra de confianza en badges) */
+        .biz-trust-bar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 36px;
+            padding: 18px 14px;
+            background: rgba(4, 10, 8, 0.55);
+            border: 1px solid rgba(74, 222, 128, 0.16);
+            border-radius: var(--radius-card);
+        }
+        .biz-trust-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(16, 38, 28, 0.85);
+            border: 1px solid rgba(110, 231, 183, 0.28);
+            color: #D1FAE5;
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.84rem;
+            font-weight: 600;
+            padding: 9px 16px;
+            border-radius: var(--radius-pill);
+        }
+        .biz-trust-chip strong {
+            color: #4ADE80;
+        }
+
         /* ----- NEGOCIO ----- */
         .business-wrapper {
             background: linear-gradient(135deg, #0E1F19 0%, #14281E 100%);
@@ -1129,31 +1624,164 @@
     <section class="section-block bg-dark-base" id="negocio">
         <div class="container">
             <div class="business-wrapper reveal-scale">
-                <div class="business-header">
-                    <h2>Naciste para algo más que vivir corriendo</h2>
-                    <p>Construye una fuente de ingresos complementaria recomendando productos de consumo diario, con flexibilidad de horario y acompañamiento cercano.</p>
+
+                <!-- 1. GANCHO DE CURIOSIDAD -->
+                <div class="biz-hook-banner">
+                    <span class="biz-hook-kicker">¿Y si tu consumo diario te pagara?</span>
+                    <h2>Convierte lo que ya usas cada día en <span>ingresos reales</span></h2>
+                    <p>Descubre el modelo que ya está permitiendo a cientos de familias generar dinero extra sin dejar su casa.</p>
                 </div>
-                <div class="purpose-grid">
-                    <div class="purpose-card reveal delay-1">
-                        <div class="icon">👨‍👩‍👧‍👦</div>
-                        <h3>Tiempo en Familia</h3>
-                        <p>Organiza tus bloques de trabajo alrededor de tus prioridades.</p>
+
+                <!-- 2. CIFRAS DE IMPACTO: DESCUENTOS, VIAJES Y AUTO 0 KM -->
+                <div class="biz-big-stats">
+                    <div class="biz-stat-hero reveal delay-1">
+                        <div class="stat-val">30% – 52%</div>
+                        <div class="stat-lbl">De descuento y ganancia</div>
                     </div>
-                    <div class="purpose-card reveal delay-2">
-                        <div class="icon">📲</div>
-                        <h3>Herramientas Digitales</h3>
-                        <p>Guías simples para TikTok, WhatsApp Business y seguimiento.</p>
+                    <div class="biz-stat-hero lime reveal delay-2">
+                        <div class="stat-val">Viajes ✈</div>
+                        <div class="stat-lbl">Internacionales gratis</div>
                     </div>
-                    <div class="purpose-card reveal delay-3">
-                        <div class="icon">🏛️</div>
-                        <h3>Sistema Duplicable</h3>
-                        <p>Capacitación en vivo y plan de acción de 10 días con Team Elite.</p>
+                    <div class="biz-stat-hero reveal delay-3">
+                        <div class="stat-val">Auto 0 km</div>
+                        <div class="stat-lbl">Por metas de equipo</div>
                     </div>
                 </div>
+
+                <!-- 3. ESTILO DE VIDA: REMOTO + INGRESOS PASIVOS -->
+                <div class="biz-lifestyle-row reveal">
+                    <div class="biz-life-pill">
+                        <span class="icon">💻</span>
+                        <span>Trabaja 100% remoto desde cualquier lugar</span>
+                    </div>
+                    <div class="biz-life-pill">
+                        <span class="icon">⏳</span>
+                        <span>Ingresos pasivos que no dependen de tu tiempo todo el día</span>
+                    </div>
+                </div>
+
+                <!-- 4. CARACTERÍSTICAS DEL PLAN (4 CARDS LIMPIAS) -->
+                <div class="biz-sub-label">Por qué este plan es diferente</div>
+                <div class="biz-plan-grid reveal">
+                    <div class="biz-plan-card">
+                        <div class="p-big">1 sola línea</div>
+                        <div class="p-small">Construyes para siempre</div>
+                    </div>
+                    <div class="biz-plan-card">
+                        <div class="p-big">0 puntos perdidos</div>
+                        <div class="p-small">Tu volumen se acumula</div>
+                    </div>
+                    <div class="biz-plan-card">
+                        <div class="p-big">$20 USD / mes</div>
+                        <div class="p-small">Activación mensual</div>
+                    </div>
+                    <div class="biz-plan-card">
+                        <div class="p-big">Ganas arriba</div>
+                        <div class="p-small">También por tu patrocinador</div>
+                    </div>
+                </div>
+
+                <!-- 5. RESPALDO DE LA EMPRESA (BADGES DE CONFIANZA) -->
+                <div class="biz-sub-label">Respaldo y legalidad</div>
+                <div class="biz-trust-bar reveal">
+                    <span class="biz-trust-chip"><strong>+30 años</strong> en el mercado</span>
+                    <span class="biz-trust-chip"><strong>+70 países</strong></span>
+                    <span class="biz-trust-chip"><strong>Oficinas propias</strong> en Colombia</span>
+                    <span class="biz-trust-chip">Registro <strong>INVIMA</strong></span>
+                    <span class="biz-trust-chip">Negocio <strong>100% legal</strong></span>
+                </div>
+
+                <!-- SIMULADOR INTERACTIVO -->
+                <div class="biz-sim-box reveal">
+                    <div class="biz-sim-header">
+                        <h3>Simulador rápido de ahorro y margen (30% – 52%)</h3>
+                        <p>Mueve la barra para ver tu diferencia frente al precio público.</p>
+                    </div>
+                    <div class="biz-sim-controls">
+                        <label for="bizAmountRange">Valor mensual a precio público: <strong id="bizAmountLabel">$300.000 COP</strong></label>
+                        <input type="range" id="bizAmountRange" class="biz-sim-range" min="100000" max="2000000" step="50000" value="300000">
+                    </div>
+                    <div class="biz-table-wrap">
+                        <table class="biz-compare-table" aria-label="Comparativa de ahorro entre precio público, 30% y 52%">
+                            <thead>
+                                <tr>
+                                    <th>Nivel / Modalidad</th>
+                                    <th>Precio que Pagas</th>
+                                    <th>Tu Ahorro / Margen</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Precio Público</td>
+                                    <td id="tblPublic">$300.000</td>
+                                    <td>$0</td>
+                                </tr>
+                                <tr>
+                                    <td>Con 30% de Descuento</td>
+                                    <td class="highlight-30" id="tblPay30">$210.000</td>
+                                    <td class="highlight-30" id="tblSave30">$90.000</td>
+                                </tr>
+                                <tr>
+                                    <td>Con 52% de Descuento</td>
+                                    <td class="highlight-52" id="tblPay52">$144.000</td>
+                                    <td class="highlight-52" id="tblSave52">$156.000</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="biz-sim-divider"></div>
+
+                    <!-- SIMULADOR DE SOCIOS MÁSTER -->
+                    <div class="biz-partner-header">
+                        <h3>Simulador de Ganancias como Empresario Máster</h3>
+                        <p>Desliza la barra para ver tu estimado según los socios Máster mensuales.</p>
+                    </div>
+
+                    <div class="biz-partner-meta">
+                        <span class="biz-partner-pill">Membresía Máster: <strong>600 BV</strong></span>
+                        <span class="biz-partner-pill">Factor de cálculo: <strong>$4.200 COP</strong></span>
+                    </div>
+
+                    <div class="biz-sim-controls">
+                        <label for="partnerCountRange">Socios Máster mensuales: <strong id="partnerCountLabel">3 socios</strong></label>
+                        <input type="range" id="partnerCountRange" class="biz-sim-range" min="1" max="30" step="1" value="3">
+                    </div>
+
+                    <div class="biz-bonuses-grid">
+                        <div class="biz-bonus-card">
+                            <div class="b-title">Bono de Inicio</div>
+                            <div class="b-val" id="bonusInicioVal">$756.000</div>
+                            <div class="b-sub" id="bonusInicioSub">$252.000 por socio</div>
+                        </div>
+                        <div class="biz-bonus-card">
+                            <div class="b-title">Bono de Equipo</div>
+                            <div class="b-val" id="bonusEquipoVal">$37.800</div>
+                            <div class="b-sub" id="bonusEquipoSub">$12.600 por socio</div>
+                        </div>
+                    </div>
+
+                    <div class="biz-partner-total">
+                        <div class="t-lbl">Total estimado por socios</div>
+                        <div class="t-val" id="bonusTotalVal">$793.800 COP</div>
+                        <div class="t-note">Estimado referencial calculado sobre membresía Máster de 600 BV y factor de $4.200 COP.</div>
+                    </div>
+
+                    <div class="biz-grand-total">
+                        <div class="g-lbl">Total ganado combinado (Ventas + Socios)</div>
+                        <div class="g-val" id="grandCombinedVal">$949.800 COP</div>
+                        <div class="g-breakdown">
+                            <span>Ventas (52%): <strong id="grandSalesPart">$156.000</strong></span>
+                            <span>+</span>
+                            <span>Socios: <strong id="grandPartnersPart">$793.800</strong></span>
+                        </div>
+                    </div>
+                </div>
+
                 <div class="cta-business-box reveal">
-                    <h3>Únete a Comunidad Team Elite</h3>
-                    <p>Cuéntame si buscas empezar vendiendo productos o armar equipo, y te envío la ruta de inicio.</p>
-                    <a href="https://wa.me/573041222672?text=Hola%20Daniel,%20quiero%20conocer%20la%20oportunidad%20Team%20Elite%20(origen%3Dnegocio_cte)." class="btn-buy" style="display:inline-block; padding: 15px 34px;" target="_blank" rel="noopener noreferrer">Hablar con Daniel Currea por WhatsApp</a>
+                    <h3>¿Quieres ver cómo empezar hoy?</h3>
+                    <p>Te envío el plan de inicio y cómo activar tus descuentos del 30% al 52%.</p>
+                    <a href="https://wa.me/573041222672?text=Hola%20Daniel,%20quiero%20conocer%20la%20oportunidad%20Team%20Elite%20y%20los%20descuentos%20del%2030%25%20al%2052%25%20(origen%3Dnegocio_cte)." class="btn-buy" style="display:inline-block; padding: 15px 34px;" target="_blank" rel="noopener noreferrer">Hablar con Daniel Currea por WhatsApp</a>
                 </div>
             </div>
         </div>
@@ -1326,6 +1954,72 @@
             successDiv.style.display = 'block';
             window.open(waUrl, '_blank', 'noopener,noreferrer');
         });
+
+        /* ----- 7 & 8. SIMULADORES SINCRONIZADOS (VENTAS + SOCIOS MÁSTER) ----- */
+        const bizRange = document.getElementById('bizAmountRange');
+        const partnerRange = document.getElementById('partnerCountRange');
+        if (bizRange || partnerRange) {
+            const fmtCOP = (val) => '$' + Math.round(val).toLocaleString('es-CO');
+            const COP_FACTOR = 4200;
+            // Bono de inicio: 60 BV * $4.200 COP por paquete Máster
+            // Bono de equipo: 60 BV * 5% * $4.200 COP por paquete Máster
+            const inicioUnit = 60 * COP_FACTOR;
+            const equipoUnit = 60 * 0.05 * COP_FACTOR;
+
+            let currentSalesGain = 0;
+            let currentPartnersTotal = 0;
+
+            const updateCombinedTotal = () => {
+                const salesEl = document.getElementById('grandSalesPart');
+                const partnersEl = document.getElementById('grandPartnersPart');
+                const combinedEl = document.getElementById('grandCombinedVal');
+                if (salesEl && partnersEl && combinedEl) {
+                    salesEl.textContent = fmtCOP(currentSalesGain);
+                    partnersEl.textContent = fmtCOP(currentPartnersTotal);
+                    combinedEl.textContent = `${fmtCOP(currentSalesGain + currentPartnersTotal)} COP`;
+                }
+            };
+
+            const updateSalesSim = () => {
+                if (!bizRange) return;
+                const pub = Number(bizRange.value);
+                const save30 = pub * 0.30;
+                const save52 = pub * 0.52;
+                currentSalesGain = save52;
+                document.getElementById('bizAmountLabel').textContent = fmtCOP(pub) + ' COP';
+                document.getElementById('tblPublic').textContent = fmtCOP(pub);
+                document.getElementById('tblPay30').textContent = fmtCOP(pub - save30);
+                document.getElementById('tblSave30').textContent = fmtCOP(save30);
+                document.getElementById('tblPay52').textContent = fmtCOP(pub - save52);
+                document.getElementById('tblSave52').textContent = fmtCOP(save52);
+                updateCombinedTotal();
+            };
+
+            const updatePartnerSim = () => {
+                if (!partnerRange) return;
+                const count = Number(partnerRange.value);
+                const inicioTotal = inicioUnit * count;
+                const equipoTotal = equipoUnit * count;
+                currentPartnersTotal = inicioTotal + equipoTotal;
+
+                document.getElementById('partnerCountLabel').textContent = count === 1 ? '1 socio' : `${count} socios`;
+                document.getElementById('bonusInicioVal').textContent = fmtCOP(inicioTotal);
+                document.getElementById('bonusInicioSub').textContent = `${fmtCOP(inicioUnit)} por socio`;
+                document.getElementById('bonusEquipoVal').textContent = fmtCOP(equipoTotal);
+                document.getElementById('bonusEquipoSub').textContent = `${fmtCOP(equipoUnit)} por socio`;
+                document.getElementById('bonusTotalVal').textContent = `${fmtCOP(currentPartnersTotal)} COP`;
+                updateCombinedTotal();
+            };
+
+            if (bizRange) {
+                bizRange.addEventListener('input', updateSalesSim);
+                updateSalesSim();
+            }
+            if (partnerRange) {
+                partnerRange.addEventListener('input', updatePartnerSim);
+                updatePartnerSim();
+            }
+        }
     </script>
 </body>
 </html>
