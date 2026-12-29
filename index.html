@@ -3,54 +3,81 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>HGW Latam by DC pro | Bienestar Integral, Prevención y Propósito</title>
+    <title>HGW Latam by DC pro | Bienestar Integral y Oportunidad Team Elite</title>
+    <meta name="description" content="Descubre productos de bienestar diario HGW y la oportunidad de emprender junto a Comunidad Team Elite con acompañamiento digital.">
     <!-- Fuentes Google: Outfit (Títulos) e Inter (Cuerpo) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
-    
+
     <style>
-        /* ----- 1. PALETA DE COLORES (DESIGN TOKENS) ----- */
+        /* ----- 1. PALETA OSCURA CON DETALLES EN GAMAS DE VERDES Y DIFERENCIACIÓN POR CATEGORÍA ----- */
         :root {
-            --bg-main: #FFFDF9;           /* Blanco cálido / Marfil */
-            --bg-secondary: #FFEDD5;      /* Melocotón pastel suave */
-            --glow-color: #FEF08A;        /* Amarillo cítrico cálido */
-            
-            --text-title: #18181B;        /* Gris oscuro casi negro */
-            --text-body: #52525B;         /* Gris medio legible */
-            --border-subtle: #FDE68A;     /* Tono amarillo/melocotón tenue */
-            
-            --cta-primary: #F43F5E;       /* Coral enérgico */
-            --cta-hover: #E11D48;         /* Coral profundo */
-            
-            --badge-bg: #84CC16;          /* Verde lima vibrante */
-            --badge-text: #FFFFFF;
-            
-            --accent-wa: #25D366;         /* WhatsApp verde oficial */
-            --accent-wa-hover: #1FBE5B;
-            
+            --bg-base: #030706;
+            --bg-surface: #060D0B;
+            --bg-card: #0A1411;
+
+            /* Tonalidades oscuras por categoría / sección (gamas de verdes + matices sutiles) */
+            --dark-all-bg: #0D1815;
+            --dark-all-accent: #4ADE80;
+            --dark-all-border: rgba(74, 222, 128, 0.35);
+
+            --dark-intimo-bg: #121D19;      /* Verde pino / salvia oscura */
+            --dark-intimo-accent: #6EE7B7;
+            --dark-intimo-border: rgba(110, 231, 183, 0.42);
+
+            --dark-energia-bg: #142113;     /* Verde lima / olivo oscuro */
+            --dark-energia-accent: #A3E635;
+            --dark-energia-border: rgba(163, 230, 53, 0.45);
+
+            --dark-descanso-bg: #091B1A;    /* Verde esmeralda / bosque profundo */
+            --dark-descanso-accent: #2DD4BF;
+            --dark-descanso-border: rgba(45, 212, 191, 0.42);
+
+            --dark-combos-bg: #0D1A1C;      /* Verde petróleo oscuro */
+            --dark-lineas-bg: #0A1612;      /* Verde musgo oscuro */
+
+            --text-title: #F3FAF6;
+            --text-body: #CFE3DA;
+            --text-muted: #93B5A6;
+
+            --cta-primary: #16A34A;
+            --cta-hover: #15803D;
+            --accent-wa: #22C55E;
+            --accent-wa-hover: #16A34A;
+
             --radius-pill: 99px;
             --radius-card: 20px;
             --radius-sm: 12px;
-            
-            --shadow-card: 0 10px 25px -5px rgba(251, 146, 60, 0.08);
-            --shadow-hover: 0 18px 35px -5px rgba(244, 63, 94, 0.15);
-            --shadow-cta: 0 4px 14px rgba(244, 63, 94, 0.3);
+            --nav-height: 72px;
         }
 
         * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
-            scroll-behavior: smooth;
         }
 
-        /* ----- 2. TIPOGRAFÍA Y ESTILOS GENERALES ----- */
+        html { scroll-behavior: smooth; }
+
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+            .reveal, .reveal-left, .reveal-right, .reveal-scale {
+                opacity: 1 !important;
+                transform: none !important;
+            }
+            .marquee-track { animation: none !important; }
+        }
+
         body {
-            background-color: var(--bg-main);
+            background-color: var(--bg-base);
             color: var(--text-body);
             font-family: 'Inter', sans-serif;
-            font-weight: 400;
             line-height: 1.6;
             overflow-x: hidden;
         }
@@ -63,109 +90,201 @@
             line-height: 1.25;
         }
 
-        /* Custom Scrollbar */
-        ::-webkit-scrollbar {
-            width: 10px;
-        }
-        ::-webkit-scrollbar-track {
-            background: var(--bg-main);
-        }
-        ::-webkit-scrollbar-thumb {
-            background: var(--border-subtle);
-            border-radius: 5px;
+        a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible {
+            outline: 3px solid #4ADE80;
+            outline-offset: 2px;
         }
 
-        /* ----- 3. NAVBAR SUPERIOR & MENÚ MÓVIL ----- */
+        /* ----- BARRA DE PROGRESO ----- */
+        .scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            width: 0%;
+            background: linear-gradient(90deg, #10B981, #4ADE80, #A3E635);
+            z-index: 1200;
+            transition: width 0.08s linear;
+        }
+
+        /* ----- TRANSICIONES VERTICALES NOTORIAS Y FLUIDAS + HORIZONTALES ----- */
+        .reveal {
+            opacity: 0;
+            transform: translateY(64px) scale(0.985);
+            transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+                        transform 1.05s cubic-bezier(0.16, 1, 0.3, 1);
+            will-change: opacity, transform;
+        }
+        .reveal-left {
+            opacity: 0;
+            transform: translateX(-44px) translateY(20px);
+            transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+                        transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+            will-change: opacity, transform;
+        }
+        .reveal-right {
+            opacity: 0;
+            transform: translateX(44px) translateY(20px);
+            transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+                        transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+            will-change: opacity, transform;
+        }
+        .reveal-scale {
+            opacity: 0;
+            transform: translateY(54px) scale(0.94);
+            transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+                        transform 1.05s cubic-bezier(0.16, 1, 0.3, 1);
+            will-change: opacity, transform;
+        }
+
+        .reveal.is-visible,
+        .reveal-left.is-visible,
+        .reveal-right.is-visible,
+        .reveal-scale.is-visible {
+            opacity: 1;
+            transform: translate(0, 0) scale(1);
+        }
+        .section-header.reveal {
+            transform: translateY(42px) scale(0.97);
+        }
+
+        .delay-1 { transition-delay: 0.08s; }
+        .delay-2 { transition-delay: 0.16s; }
+        .delay-3 { transition-delay: 0.24s; }
+        .delay-4 { transition-delay: 0.32s; }
+        .delay-5 { transition-delay: 0.40s; }
+
+        /* ----- MARQUESINA HORIZONTAL CONTINUA ----- */
+        .marquee-strip {
+            background: linear-gradient(90deg, #0D1915, #12241D, #152514, #0B1E1B, #0D1915);
+            border-top: 1px solid rgba(74, 222, 128, 0.18);
+            border-bottom: 1px solid rgba(74, 222, 128, 0.18);
+            overflow: hidden;
+            white-space: nowrap;
+            padding: 13px 0;
+        }
+        .marquee-track {
+            display: inline-flex;
+            align-items: center;
+            gap: 36px;
+            animation: marqueeScroll 28s linear infinite;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+            font-size: 0.86rem;
+            letter-spacing: 0.9px;
+            text-transform: uppercase;
+            color: #86EFAC;
+        }
+        .marquee-strip:hover .marquee-track { animation-play-state: paused; }
+        .marquee-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #A3E635;
+            display: inline-block;
+        }
+        @keyframes marqueeScroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* ----- SEGUNDO TEXTO HORIZONTAL SEPARADO, GRANDE, SIN NÚMEROS NI TRAZO HUECO ----- */
+        .h-parallax-wrap {
+            margin-top: 26px;
+            margin-bottom: 14px;
+            overflow: hidden;
+            padding: 26px 0;
+            background:
+                radial-gradient(ellipse at 50% 50%, rgba(74, 222, 128, 0.14), transparent 70%),
+                linear-gradient(90deg, #030806, #091813, #040B09);
+            border-top: 1px solid rgba(74, 222, 128, 0.24);
+            border-bottom: 1px solid rgba(110, 231, 183, 0.28);
+            box-shadow: inset 0 10px 28px rgba(0, 0, 0, 0.65), inset 0 -10px 28px rgba(0, 0, 0, 0.65), 0 14px 36px rgba(0, 0, 0, 0.55);
+        }
+        .h-parallax-track {
+            display: inline-flex;
+            align-items: center;
+            gap: 36px;
+            white-space: nowrap;
+            will-change: transform;
+            transform: translateX(0px);
+        }
+        .h-parallax-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 18px;
+            padding: 12px 26px;
+            border-radius: var(--radius-pill);
+            background: linear-gradient(145deg, rgba(20, 48, 36, 0.85), rgba(7, 17, 13, 0.94));
+            border: 1px solid rgba(74, 222, 128, 0.34);
+            color: #E7FFF3;
+            font-family: 'Outfit', sans-serif;
+            font-size: clamp(1.35rem, 2.6vw, 2.05rem);
+            font-weight: 800;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            text-shadow: 0 0 22px rgba(74, 222, 128, 0.32), 0 4px 12px rgba(0, 0, 0, 0.85);
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(167, 243, 208, 0.25);
+        }
+        .h-parallax-pill::after {
+            content: "•";
+            color: #4ADE80;
+            margin-left: 10px;
+            text-shadow: 0 0 14px rgba(74, 222, 128, 0.75);
+        }
+
+        /* ----- NAVBAR OSCURO VERDE ----- */
         .navbar {
             position: fixed;
             top: 0;
             width: 100%;
-            background: rgba(255, 253, 249, 0.92);
+            min-height: var(--nav-height);
+            background: rgba(8, 14, 12, 0.9);
             backdrop-filter: blur(16px);
             -webkit-backdrop-filter: blur(16px);
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 16px 6%;
-            box-shadow: 0 4px 20px rgba(251, 146, 60, 0.05);
-            border-bottom: 1px solid var(--border-subtle);
+            padding: 12px 5%;
+            border-bottom: 1px solid rgba(74, 222, 128, 0.14);
             z-index: 1000;
         }
 
         .logo {
-            font-size: 1.35rem;
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.2rem;
             font-weight: 800;
             color: var(--text-title);
             text-decoration: none;
-            letter-spacing: -0.02em;
-            display: flex;
-            align-items: center;
-            gap: 6px;
+            white-space: nowrap;
         }
+        .logo span { color: #4ADE80; }
 
-        .nav-right {
-            display: flex;
-            align-items: center;
-            gap: 20px;
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 20px;
-            list-style: none;
-        }
+        .nav-right { display: flex; align-items: center; gap: 14px; }
+        .nav-links { display: flex; gap: 16px; list-style: none; }
 
         .nav-links a {
             text-decoration: none;
-            color: var(--text-title);
+            color: var(--text-body);
             font-weight: 500;
             font-size: 0.9rem;
-            transition: all 0.3s ease;
-            position: relative;
+            transition: color 0.25s ease;
         }
-
-        .nav-links a::after {
-            content: '';
-            position: absolute;
-            width: 0;
-            height: 2px;
-            bottom: -4px;
-            left: 0;
-            background-color: var(--cta-primary);
-            transition: width 0.3s ease;
-        }
-
-        .nav-links a:hover {
-            color: var(--cta-primary);
-        }
-
-        .nav-links a:hover::after {
-            width: 100%;
-        }
+        .nav-links a:hover { color: #4ADE80; }
 
         .btn-wa-header {
             background: var(--accent-wa);
-            color: #ffffff;
-            padding: 10px 22px;
+            color: #051A0E;
+            padding: 9px 18px;
             border-radius: var(--radius-pill);
             text-decoration: none;
-            font-weight: 600;
-            font-size: 0.85rem;
-            box-shadow: 0 4px 14px rgba(37, 211, 102, 0.25);
-            transition: all 0.3s ease;
-            display: flex;
-            align-items: center;
-            gap: 6px;
+            font-weight: 700;
+            font-size: 0.83rem;
             white-space: nowrap;
+            transition: transform 0.25s ease, background 0.25s ease;
         }
+        .btn-wa-header:hover { background: var(--accent-wa-hover); color: #FFFFFF; transform: translateY(-2px); }
 
-        .btn-wa-header:hover {
-            background: var(--accent-wa-hover);
-            transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.35);
-        }
-
-        /* Botón Hamburguesa Móvil */
         .hamburger-btn {
             display: none;
             flex-direction: column;
@@ -175,1369 +294,1037 @@
             background: transparent;
             border: none;
             cursor: pointer;
-            z-index: 1001;
             padding: 0;
         }
+        .hamburger-btn span { width: 100%; height: 3px; background: var(--text-title); border-radius: 2px; transition: all 0.3s ease; }
+        .hamburger-btn.active span:nth-child(1) { transform: translateY(8.5px) rotate(45deg); }
+        .hamburger-btn.active span:nth-child(2) { opacity: 0; }
+        .hamburger-btn.active span:nth-child(3) { transform: translateY(-8.5px) rotate(-45deg); }
 
-        .hamburger-btn span {
-            width: 100%;
-            height: 3px;
-            background-color: var(--text-title);
-            border-radius: 2px;
-            transition: all 0.3s ease;
-        }
-
-        .hamburger-btn.active span:nth-child(1) {
-            transform: translateY(8px) rotate(45deg);
-        }
-        .hamburger-btn.active span:nth-child(2) {
-            opacity: 0;
-        }
-        .hamburger-btn.active span:nth-child(3) {
-            transform: translateY(-9px) rotate(-45deg);
-        }
-
-        /* ----- 4. HERO SLIDER CON EFECTO GLOW GRADIENT ----- */
+        /* ----- HERO SLIDER OSCURO ----- */
         .hero-slider {
-            margin-top: 73px;
+            margin-top: var(--nav-height);
             position: relative;
             overflow: hidden;
             width: 100%;
-            height: 520px;
-            background: var(--text-title);
-        }
-
-        .hero-slider::before {
-            content: '';
-            position: absolute;
-            top: 20%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            width: 600px;
-            height: 600px;
-            background: radial-gradient(circle, rgba(254, 240, 138, 0.45) 0%, rgba(255, 237, 213, 0.25) 50%, transparent 70%);
-            filter: blur(60px);
-            pointer-events: none;
-            z-index: 2;
+            min-height: 490px;
+            background: #080E0C;
         }
 
         .slider-track {
             display: flex;
             width: 200%;
-            height: 100%;
-            animation: slideAnimation 14s infinite ease-in-out;
-            position: relative;
-            z-index: 1;
+            min-height: 490px;
+            transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
         .slide {
             width: 50%;
-            height: 100%;
+            min-height: 490px;
             display: flex;
             flex-direction: column;
             justify-content: center;
             align-items: center;
             text-align: center;
-            padding: 0 10%;
-            color: #ffffff;
-            position: relative;
+            padding: 52px 7% 68px 7%;
+            color: var(--text-title);
         }
 
         .slide-1 {
-            background: linear-gradient(135deg, rgba(244, 63, 94, 0.85), rgba(24, 24, 27, 0.92)), url('https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1600&q=80') center/cover;
+            background: radial-gradient(circle at 50% 25%, rgba(74, 222, 128, 0.22), transparent 55%),
+                        linear-gradient(180deg, rgba(8, 14, 12, 0.72), rgba(8, 14, 12, 0.96)),
+                        url('https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1600&q=80') center/cover;
         }
 
         .slide-2 {
-            background: linear-gradient(135deg, rgba(24, 24, 27, 0.92), rgba(254, 240, 138, 0.3)), url('https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1600&q=80') center/cover;
+            background: radial-gradient(circle at 50% 25%, rgba(45, 212, 191, 0.22), transparent 55%),
+                        linear-gradient(180deg, rgba(8, 14, 12, 0.74), rgba(8, 14, 12, 0.96)),
+                        url('https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1600&q=80') center/cover;
         }
 
-        .slide h1 {
-            font-size: 2.7rem;
+        .slide-kicker {
+            display: inline-block;
+            background: rgba(74, 222, 128, 0.14);
+            border: 1px solid rgba(74, 222, 128, 0.42);
+            color: #86EFAC;
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.76rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            padding: 6px 16px;
+            border-radius: var(--radius-pill);
+            margin-bottom: 16px;
+        }
+
+        .slide h1, .slide .hero-h2 {
+            font-size: clamp(1.8rem, 4vw, 2.85rem);
             font-weight: 800;
-            color: #ffffff;
-            margin-bottom: 18px;
-            line-height: 1.25;
-            text-shadow: 0 2px 10px rgba(0,0,0,0.3);
-            max-width: 900px;
+            color: #FFFFFF;
+            margin-bottom: 14px;
+            max-width: 860px;
         }
 
-        .slide p {
-            font-size: 1.15rem;
-            max-width: 760px;
-            margin-bottom: 30px;
-            opacity: 0.95;
-            line-height: 1.7;
-        }
+        .slide p { font-size: 1.02rem; max-width: 680px; margin-bottom: 24px; color: var(--text-body); }
+
+        .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; width: 100%; }
 
         .btn-slide-cta {
             background: var(--cta-primary);
-            color: #ffffff;
-            padding: 14px 32px;
+            color: #FFFFFF;
+            padding: 13px 28px;
             border-radius: var(--radius-pill);
             text-decoration: none;
             font-weight: 600;
-            font-size: 0.95rem;
-            transition: all 0.3s ease;
-            box-shadow: var(--shadow-cta);
+            font-size: 0.92rem;
             border: none;
+            cursor: pointer;
+            transition: transform 0.25s ease, background 0.25s ease;
         }
+        .btn-slide-cta:hover { background: var(--cta-hover); transform: translateY(-2px); }
 
-        .btn-slide-cta:hover {
-            background: var(--cta-hover);
-            transform: translateY(-3px);
-            box-shadow: 0 8px 22px rgba(225, 29, 72, 0.4);
+        .btn-slide-ghost {
+            background: rgba(255, 255, 255, 0.08);
+            color: var(--text-title);
+            padding: 13px 26px;
+            border-radius: var(--radius-pill);
+            font-weight: 600;
+            font-size: 0.92rem;
+            border: 1px solid rgba(134, 239, 172, 0.35);
+            cursor: pointer;
+            text-decoration: none;
+            transition: background 0.25s ease, transform 0.25s ease;
         }
+        .btn-slide-ghost:hover { background: rgba(74, 222, 128, 0.16); transform: translateY(-2px); }
 
-        @keyframes slideAnimation {
-            0%, 45% { transform: translateX(0); }
-            50%, 95% { transform: translateX(-50%); }
-            100% { transform: translateX(0); }
+        .slider-controls {
+            position: absolute;
+            bottom: 18px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+            z-index: 5;
         }
+        .slider-dot { width: 10px; height: 10px; border-radius: 50%; border: none; background: rgba(255,255,255,0.35); cursor: pointer; transition: all 0.25s ease; }
+        .slider-dot.active { width: 28px; border-radius: 99px; background: #4ADE80; }
 
-        /* ----- 5. TRES PILARES PRINCIPALES (CULTURA Y CONFIANZA) ----- */
-        .pillars-wrapper {
-            max-width: 1200px;
-            margin: -50px auto 20px auto;
-            padding: 0 20px;
+        .slider-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            border: 1px solid rgba(134, 239, 172, 0.3);
+            background: rgba(8, 14, 12, 0.72);
+            color: var(--text-title);
+            font-size: 1.2rem;
+            cursor: pointer;
+            z-index: 5;
+        }
+        .slider-arrow.prev { left: 16px; }
+        .slider-arrow.next { right: 16px; }
+
+        /* ----- SELECTOR DUAL (SIN SUPERPOSICIÓN EN MÓVIL) ----- */
+        .split-intent-wrapper {
+            max-width: 1140px;
+            margin: 24px auto 12px auto;
+            padding: 0 18px;
             position: relative;
             z-index: 10;
         }
+        .split-intent-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
 
-        .pillars-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 25px;
-        }
-
-        .pillar-card {
-            background: #ffffff;
-            padding: 32px;
+        .intent-card {
+            background: #101D18;
+            border: 1px solid rgba(110, 231, 183, 0.35);
             border-radius: var(--radius-card);
-            box-shadow: var(--shadow-card);
-            border: 1px solid var(--border-subtle);
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-        }
-
-        .pillar-card:hover {
-            transform: translateY(-4px);
-            box-shadow: var(--shadow-hover);
-        }
-
-        .pillar-card h3 {
-            color: var(--text-title);
-            margin-bottom: 12px;
-            font-size: 1.25rem;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .pillar-card p {
-            font-size: 0.92rem;
-            color: var(--text-body);
-            line-height: 1.6;
-        }
-
-        /* ----- 6. SECCIONES Y PATRÓN DE COLOR ----- */
-        .section-block {
-            padding: 85px 6%;
-            border-bottom: 1px solid var(--border-subtle);
-            position: relative;
-        }
-        
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            position: relative;
-            z-index: 1;
-        }
-
-        .glow-bg-section::after {
-            content: '';
-            position: absolute;
-            top: 30%;
-            right: 10%;
-            width: 400px;
-            height: 400px;
-            background: radial-gradient(circle, rgba(254, 240, 138, 0.5) 0%, rgba(255, 237, 213, 0.3) 50%, transparent 70%);
-            filter: blur(60px);
-            pointer-events: none;
-            z-index: 0;
-        }
-
-        .bg-white { background-color: var(--bg-main); }
-        .bg-green-soft { background-color: var(--bg-secondary); }
-        .bg-slate-soft { background-color: #FFFDF9; }
-        .bg-yellow-soft { background-color: #FEF08A; }
-        .bg-indigo-soft { background-color: var(--bg-secondary); }
-        .bg-emerald-soft { background-color: #FFF8EE; }
-
-        .section-header {
-            text-align: center;
-            max-width: 780px;
-            margin: 0 auto 55px auto;
-        }
-
-        .section-tag {
-            background: var(--bg-secondary);
-            color: var(--text-title);
-            font-family: 'Outfit', sans-serif;
-            font-weight: 700;
-            font-size: 0.78rem;
-            padding: 6px 16px;
-            border-radius: var(--radius-pill);
-            text-transform: uppercase;
-            letter-spacing: 1.2px;
-            display: inline-block;
-            margin-bottom: 14px;
-            border: 1px solid var(--border-subtle);
-        }
-
-        .section-title {
-            font-size: 2.3rem;
-            font-weight: 800;
-            color: var(--text-title);
-            margin-bottom: 12px;
-        }
-
-        /* ----- 7. TARJETAS Y PRODUCTOS (PRODUCT CARDS CON HOOKS Y BADGES) ----- */
-        .products-grid-3, .science-grid, .categories-5-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-            gap: 28px;
-        }
-
-        .product-card, .science-card, .category-item-card {
-            background: #FFFFFF;
-            border-radius: var(--radius-card);
-            padding: 26px;
-            border: 1px solid var(--border-subtle);
-            box-shadow: var(--shadow-card);
+            padding: 24px 26px;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
+            gap: 16px;
+        }
+        .intent-card.business {
+            background: #132216;
+            border-color: rgba(163, 230, 53, 0.42);
+        }
+        .intent-card h2 { font-size: 1.18rem; text-align: center; }
+        .intent-card.business h2 { color: #BEF264; }
+        .intent-card p { font-size: 0.9rem; color: var(--text-muted); text-align: center; }
+
+        /* ----- SECCIONES OSCURAS CON DIFERENCIACIÓN VERDE ----- */
+        .section-block {
+            padding: 72px 5%;
+            border-bottom: 1px solid rgba(74, 222, 128, 0.08);
+            transition: background-color 0.45s ease;
+            overflow-x: clip;
+        }
+        .container { max-width: 1200px; margin: 0 auto; }
+
+        .bg-dark-base { background-color: var(--bg-base); }
+        .bg-dark-combos { background-color: var(--dark-combos-bg); }
+        .bg-dark-lineas { background-color: var(--dark-lineas-bg); }
+        .bg-dark-ciencia { background-color: var(--bg-surface); }
+
+        #tendencia { background-color: var(--dark-all-bg); }
+        #tendencia[data-theme="intimo"] { background-color: var(--dark-intimo-bg); }
+        #tendencia[data-theme="energia"] { background-color: var(--dark-energia-bg); }
+        #tendencia[data-theme="descanso"] { background-color: var(--dark-descanso-bg); }
+
+        .section-header { text-align: center; max-width: 760px; margin: 0 auto 38px auto; }
+
+        .section-tag {
+            background: rgba(74, 222, 128, 0.14);
+            color: #86EFAC;
+            border: 1px solid rgba(74, 222, 128, 0.35);
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+            font-size: 0.76rem;
+            padding: 6px 16px;
+            border-radius: var(--radius-pill);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: inline-block;
+            margin-bottom: 12px;
             transition: all 0.3s ease;
         }
 
-        .product-card:hover, .science-card:hover, .category-item-card:hover {
-            transform: translateY(-4px);
-            box-shadow: var(--shadow-hover);
-            border-color: #FBBF24;
+        #tendencia[data-theme="intimo"] .section-tag {
+            background: rgba(110, 231, 183, 0.16);
+            color: #A7F3D0;
+            border-color: var(--dark-intimo-border);
+        }
+        #tendencia[data-theme="energia"] .section-tag {
+            background: rgba(163, 230, 53, 0.16);
+            color: #D9F99D;
+            border-color: var(--dark-energia-border);
+        }
+        #tendencia[data-theme="descanso"] .section-tag {
+            background: rgba(45, 212, 191, 0.16);
+            color: #99F6E4;
+            border-color: var(--dark-descanso-border);
         }
 
-        .product-img-box {
-            height: 180px;
-            background: #FFFDF9;
-            border-radius: var(--radius-sm);
-            margin-bottom: 18px;
+        .section-title { font-size: clamp(1.65rem, 3vw, 2.22rem); font-weight: 800; margin-bottom: 10px; }
+
+        /* ----- FILTROS ----- */
+        .filter-bar { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 32px; }
+
+        .filter-btn {
+            background: rgba(74, 222, 128, 0.06);
+            color: var(--text-body);
+            border: 1px solid rgba(74, 222, 128, 0.22);
+            padding: 9px 20px;
+            border-radius: var(--radius-pill);
+            font-family: 'Outfit', sans-serif;
+            font-weight: 600;
+            font-size: 0.88rem;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+        .filter-btn[data-filter="all"].active { background: #4ADE80; color: #061A10; border-color: #4ADE80; }
+        .filter-btn[data-filter="intimo"].active { background: #6EE7B7; color: #061C15; border-color: #6EE7B7; }
+        .filter-btn[data-filter="energia"].active { background: #A3E635; color: #121D05; border-color: #A3E635; }
+        .filter-btn[data-filter="descanso"].active { background: #2DD4BF; color: #041D1B; border-color: #2DD4BF; }
+
+        /* ----- GRIDS Y TARJETAS OSCURAS VERDES ----- */
+        .products-grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 22px;
+        }
+        @media (max-width: 900px) {
+            .products-grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        }
+        @media (max-width: 580px) {
+            .products-grid-3 { grid-template-columns: 1fr; }
+        }
+        .science-grid, .pillars-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 22px;
+        }
+
+        .pillar-card, .product-card, .science-card {
+            background: var(--bg-card);
+            border-radius: var(--radius-card);
+            padding: 24px;
+            border: 1px solid rgba(74, 222, 128, 0.18);
+            box-shadow: 0 16px 36px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(134, 239, 172, 0.12);
             display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, opacity 0.6s ease;
+        }
+        .pillar-card { text-align: center; }
+
+        .product-card[data-category="intimo"] {
+            background: linear-gradient(180deg, #152822 0%, #101A17 100%);
+            border-top: 3px solid var(--dark-intimo-accent);
+        }
+        .product-card[data-category="energia"] {
+            background: linear-gradient(180deg, #1B2C16 0%, #101A14 100%);
+            border-top: 3px solid var(--dark-energia-accent);
+        }
+        .product-card[data-category="descanso"] {
+            background: linear-gradient(180deg, #0E2726 0%, #0F191A 100%);
+            border-top: 3px solid var(--dark-descanso-accent);
+        }
+
+        .product-card:hover, .science-card:hover, .pillar-card:hover { transform: translateY(-6px); border-color: rgba(74, 222, 128, 0.45); box-shadow: 0 24px 48px rgba(0, 0, 0, 0.78), 0 0 28px rgba(74, 222, 128, 0.16); }
+        .product-card.hidden { display: none; }
+
+        .product-visual {
+            height: 136px;
+            border-radius: var(--radius-sm);
+            margin-bottom: 16px;
+            display: flex;
+            flex-direction: column;
             align-items: center;
             justify-content: center;
-            color: var(--text-body);
-            font-size: 0.85rem;
-            border: 1px dashed var(--border-subtle);
-            filter: drop-shadow(0 10px 15px rgba(0,0,0,0.04));
-        }
-
-        .product-hook {
-            font-family: 'Outfit', sans-serif;
-            font-size: 1.05rem;
-            font-weight: 700;
-            color: var(--cta-primary);
-            margin-bottom: 10px;
-            line-height: 1.35;
-        }
-
-        .product-card h4 {
-            font-size: 1.25rem;
-            color: var(--text-title);
-            margin-bottom: 12px;
-            font-weight: 800;
-        }
-
-        .product-card p {
-            font-size: 0.9rem;
-            color: var(--text-body);
-            margin-bottom: 18px;
-            line-height: 1.6;
-            flex-grow: 1;
-        }
-
-        .badges-container {
-            display: flex;
-            flex-wrap: wrap;
             gap: 6px;
-            margin-bottom: 20px;
-        }
-
-        .badge-pill {
-            background: var(--bg-secondary);
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+            font-size: 0.9rem;
             color: var(--text-title);
+            background: rgba(74, 222, 128, 0.06);
+            border: 1px solid rgba(74, 222, 128, 0.14);
+        }
+        .product-visual .emoji { font-size: 2.3rem; }
+
+        .product-hook { font-family: 'Outfit', sans-serif; font-size: 0.96rem; font-weight: 700; margin-bottom: 8px; }
+        .product-card[data-category="intimo"] .product-hook { color: var(--dark-intimo-accent); }
+        .product-card[data-category="energia"] .product-hook { color: var(--dark-energia-accent); }
+        .product-card[data-category="descanso"] .product-hook { color: var(--dark-descanso-accent); }
+
+        .product-card h3 { font-size: 1.18rem; margin-bottom: 10px; font-weight: 800; }
+        .product-card p { font-size: 0.9rem; margin-bottom: 16px; flex-grow: 1; color: var(--text-body); }
+
+        .badges-container { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 18px; }
+        .badge-pill {
+            background: rgba(74, 222, 128, 0.12);
+            color: #A7F3D0;
             font-family: 'Outfit', sans-serif;
             font-size: 0.72rem;
             font-weight: 700;
             padding: 4px 10px;
             border-radius: var(--radius-pill);
-            border: 1px solid var(--border-subtle);
         }
 
         .btn-buy {
             background: var(--cta-primary);
             color: #FFFFFF;
             text-align: center;
-            padding: 14px 28px;
+            padding: 13px 22px;
             border-radius: var(--radius-pill);
             text-decoration: none;
             font-weight: 600;
             font-size: 0.9rem;
-            transition: all 0.3s ease;
-            box-shadow: var(--shadow-cta);
+            border: none;
+            cursor: pointer;
             display: block;
+            transition: background 0.25s ease, transform 0.25s ease;
         }
+        .btn-buy:hover { background: var(--cta-hover); transform: translateY(-2px); }
 
-        .btn-buy:hover {
-            background: var(--cta-hover);
-            transform: translateY(-2px);
-            box-shadow: 0 6px 18px rgba(225, 29, 72, 0.4);
+        /* ----- CIENCIA ----- */
+        .science-card { padding: 0; overflow: hidden; }
+        .science-img { width: 100%; height: 185px; background-size: cover; background-position: center; position: relative; }
+        .science-overlay {
+            position: absolute; bottom: 0; left: 0; width: 100%; padding: 10px 18px;
+            background: linear-gradient(to top, rgba(8, 14, 12, 0.94), transparent);
+            color: #86EFAC; font-weight: 700; font-size: 0.84rem;
         }
+        .science-body { padding: 22px; text-align: center; }
+        .science-body h3 { font-size: 1.15rem; margin-bottom: 8px; }
+        .science-body p { font-size: 0.9rem; color: var(--text-muted); }
 
-        .btn-secondary {
-            background: var(--bg-secondary);
-            color: var(--text-title);
-            text-align: center;
-            padding: 14px 28px;
-            border-radius: var(--radius-pill);
-            text-decoration: none;
-            font-weight: 600;
-            font-size: 0.9rem;
-            border: 1px solid var(--border-subtle);
-            transition: all 0.3s ease;
-            display: inline-block;
-        }
-
-        .btn-secondary:hover {
-            background: #FDE68A;
-            color: var(--text-title);
-        }
-
-        /* ----- 8. CIENCIA Y CATEGORÍAS ----- */
-        .science-card {
-            padding: 0;
-            overflow: hidden;
-        }
-
-        .img-placeholder {
-            width: 100%;
-            height: 210px;
-            background-size: cover;
-            background-position: center;
-            position: relative;
-        }
-
-        .img-overlay-science {
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            width: 100%;
-            padding: 10px 20px;
-            background: linear-gradient(to top, rgba(24, 24, 27, 0.85), transparent);
-            color: #ffffff;
-            font-weight: 600;
-            font-size: 0.85rem;
-        }
-
-        .science-card-body {
-            padding: 24px;
+        /* ----- 5 LÍNEAS EN UNA SOLA FILA HORIZONTAL ----- */
+        .categories-5-row {
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: 16px;
         }
 
         .category-item-card {
+            background: rgba(74, 222, 128, 0.05);
+            border-radius: var(--radius-card);
+            padding: 22px 14px;
+            border: 1px solid rgba(74, 222, 128, 0.18);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
             text-align: center;
             text-decoration: none;
-            align-items: center;
+            color: var(--text-title);
+            min-width: 0;
+            transition: transform 0.28s ease, border-color 0.28s ease;
         }
+        .category-item-card:hover { transform: translateY(-6px); border-color: #4ADE80; }
 
         .cat-icon-wrapper {
-            width: 64px;
-            height: 64px;
-            background: var(--bg-secondary);
+            width: 54px; height: 54px;
+            background: rgba(74, 222, 128, 0.14);
             border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 2rem;
-            margin-bottom: 15px;
-            transition: transform 0.3s;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.6rem; margin-bottom: 10px;
+        }
+        .category-item-card h3 { font-size: 0.95rem; }
+        .category-item-card span { font-size: 0.74rem; color: var(--text-muted); margin-top: 4px; }
+
+        @media (max-width: 1023px) {
+            .categories-5-row {
+                display: flex;
+                overflow-x: auto;
+                scroll-snap-type: x mandatory;
+                padding-bottom: 12px;
+                gap: 12px;
+            }
+            .category-item-card { flex: 0 0 175px; scroll-snap-align: start; }
         }
 
-        .category-item-card:hover .cat-icon-wrapper {
-            transform: scale(1.1);
-        }
-
-        /* ----- 9. HISTORIAS Y VIDEOS ----- */
-        .video-grid-3 {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 30px;
-            max-width: 1000px;
-            margin: 0 auto;
-        }
-
-        .video-card-vertical {
-            background: #18181B;
-            border-radius: var(--radius-card);
-            aspect-ratio: 9 / 16;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            border: 2px solid var(--border-subtle);
-            box-shadow: var(--shadow-card);
-            position: relative;
-            overflow: hidden;
-            transition: transform 0.3s;
-            cursor: pointer;
-        }
-
-        .video-card-vertical:hover {
-            transform: translateY(-4px);
-            border-color: var(--cta-primary);
-        }
-
-        .video-overlay-details {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(to bottom, rgba(24, 24, 27, 0.2), rgba(24, 24, 27, 0.85));
-            display: flex;
-            flex-direction: column;
-            justify-content: flex-end;
-            align-items: center;
-            padding: 30px;
-            text-align: center;
-        }
-
-        .play-btn {
-            width: 54px;
-            height: 54px;
-            background: var(--cta-primary);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.2rem;
-            margin-bottom: 15px;
-            box-shadow: var(--shadow-cta);
-            transition: transform 0.3s;
-        }
-
-        .video-card-vertical:hover .play-btn {
-            transform: scale(1.15);
-            background: var(--cta-hover);
-        }
-
-        /* ----- 10. OPORTUNIDAD DE NEGOCIO Y CIERRE ----- */
+        /* ----- NEGOCIO ----- */
         .business-wrapper {
-            background: linear-gradient(135deg, #18181B 0%, #27272A 100%);
-            color: #ffffff;
-            border-radius: 32px;
-            padding: 70px 50px;
-            box-shadow: 0 25px 50px -12px rgba(24, 24, 27, 0.25);
-            border: 1px solid var(--border-subtle);
+            background: linear-gradient(135deg, #0E1F19 0%, #14281E 100%);
+            border: 1px solid rgba(74, 222, 128, 0.28);
+            border-radius: 26px;
+            padding: 52px 34px;
         }
+        .business-header { text-align: center; max-width: 780px; margin: 0 auto 36px auto; }
+        .business-header h2 { font-size: clamp(1.7rem, 3.2vw, 2.3rem); color: #86EFAC; margin-bottom: 12px; }
+        .business-header p { color: var(--text-body); }
 
-        .business-header h2 {
-            font-size: 2.4rem;
-            color: #FEF08A;
-            margin-bottom: 18px;
-        }
-
-        .business-header p {
-            font-size: 1.1rem;
-            color: #A1A1AA;
-            line-height: 1.7;
-            margin-bottom: 50px;
-        }
-
-        .purpose-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 25px;
-            margin-bottom: 45px;
-        }
-
+        .purpose-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; margin-bottom: 34px; }
         .purpose-card {
-            background: rgba(255, 255, 255, 0.04);
-            border: 1px solid rgba(253, 230, 138, 0.2);
-            padding: 35px 30px;
-            border-radius: var(--radius-card);
-            text-align: center;
-            transition: all 0.3s;
+            background: rgba(8, 14, 12, 0.45);
+            border: 1px solid rgba(74, 222, 128, 0.16);
+            padding: 24px 20px; border-radius: var(--radius-card); text-align: center;
         }
-
-        .purpose-card:hover {
-            background: rgba(255, 255, 255, 0.08);
-            border-color: var(--cta-primary);
-            transform: translateY(-4px);
-        }
-
-        .purpose-card .icon {
-            font-size: 2.5rem;
-            margin-bottom: 18px;
-            display: inline-block;
-        }
-
-        .purpose-card h4 {
-            font-size: 1.25rem;
-            color: #ffffff;
-            margin-bottom: 10px;
-        }
-
-        .purpose-card p {
-            font-size: 0.92rem;
-            color: #A1A1AA;
-        }
+        .purpose-card .icon { font-size: 2.2rem; margin-bottom: 10px; display: inline-block; }
+        .purpose-card h3 { font-size: 1.15rem; margin-bottom: 8px; }
+        .purpose-card p { font-size: 0.9rem; color: var(--text-muted); }
 
         .cta-business-box {
             text-align: center;
-            background: rgba(254, 240, 138, 0.1);
-            border: 1.5px solid var(--border-subtle);
-            padding: 40px;
-            border-radius: var(--radius-card);
-            max-width: 720px;
-            margin: 0 auto;
+            background: rgba(74, 222, 128, 0.08);
+            border: 1px solid rgba(74, 222, 128, 0.35);
+            padding: 32px 24px; border-radius: var(--radius-card); max-width: 720px; margin: 0 auto;
         }
+        .cta-business-box h3 { font-size: 1.32rem; margin-bottom: 10px; }
+        .cta-business-box p { color: var(--text-body); margin-bottom: 20px; }
 
-        .btn-gold {
-            background: var(--cta-primary);
-            color: #FFFFFF;
-            padding: 15px 36px;
-            border-radius: var(--radius-pill);
-            text-decoration: none;
-            font-weight: 600;
-            font-size: 1rem;
-            display: inline-block;
-            margin-top: 20px;
-            transition: all 0.3s ease;
-            box-shadow: var(--shadow-cta);
-        }
-
-        .btn-gold:hover {
-            background: var(--cta-hover);
-            transform: scale(1.03);
-        }
-
-        .closing-wrapper {
-            background: linear-gradient(135deg, #FFEDD5 0%, #FEF08A 100%);
-            color: var(--text-title);
-            border-radius: 32px;
-            padding: 60px 40px;
-            text-align: center;
-            border: 1px solid var(--border-subtle);
-            box-shadow: var(--shadow-card);
-        }
-
-        .closing-title {
-            font-size: 2.1rem;
-            margin-bottom: 18px;
-        }
-
-        .closing-quote {
-            font-size: 1.2rem;
-            font-style: italic;
-            max-width: 820px;
-            margin: 0 auto 40px auto;
-            color: var(--text-body);
-            line-height: 1.8;
-        }
-
-        .pillars-3-health {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 20px;
-        }
-
-        .health-card {
-            background: #FFFFFF;
-            padding: 30px 25px;
-            border-radius: var(--radius-card);
-            border: 1px solid var(--border-subtle);
-            box-shadow: var(--shadow-card);
-        }
-
-        .health-card h4 {
-            font-size: 1.2rem;
-            margin-bottom: 10px;
-            color: var(--text-title);
-        }
-
-        .health-card p {
-            font-size: 0.92rem;
-            color: var(--text-body);
-        }
-
-        /* ----- 11. POP-UP EXIT INTENT ----- */
+        /* ----- MODAL OSCURO ----- */
         .modal-overlay {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(24, 24, 27, 0.8);
+            position: fixed; inset: 0;
+            background: rgba(4, 9, 7, 0.85);
             backdrop-filter: blur(8px);
-            display: none;
-            justify-content: center;
-            align-items: center;
-            z-index: 2500;
-            opacity: 0;
-            transition: opacity 0.4s ease;
+            display: none; justify-content: center; align-items: center;
+            z-index: 2500; padding: 16px;
         }
+        .modal-overlay.open { display: flex; }
 
         .modal-box {
-            background: #FFFFFF;
-            padding: 40px 30px;
+            background: #101E19;
+            color: var(--text-title);
+            padding: 32px 24px;
             border-radius: var(--radius-card);
-            max-width: 460px;
-            width: 90%;
-            text-align: center;
-            position: relative;
-            box-shadow: 0 30px 60px -15px rgba(0,0,0,0.3);
-            border: 2px solid var(--border-subtle);
-            transform: scale(0.85);
-            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            max-width: 460px; width: 100%;
+            text-align: center; position: relative;
+            border: 1px solid rgba(74, 222, 128, 0.38);
         }
-
         .modal-close {
-            position: absolute;
-            top: 15px;
-            right: 20px;
-            font-size: 1.8rem;
-            cursor: pointer;
-            color: var(--text-body);
+            position: absolute; top: 12px; right: 14px; width: 36px; height: 36px;
+            border-radius: 50%; border: none; background: rgba(255,255,255,0.12); color: var(--text-title);
+            font-size: 1.4rem; cursor: pointer;
         }
-
-        .modal-box h3 {
-            font-size: 1.5rem;
-            color: var(--text-title);
-            margin-bottom: 8px;
+        .modal-form { display: flex; flex-direction: column; gap: 12px; text-align: left; margin-top: 18px; }
+        .form-group { display: flex; flex-direction: column; gap: 4px; }
+        .form-group label { font-size: 0.8rem; font-weight: 600; color: var(--text-body); }
+        .form-group input, .form-group select {
+            padding: 11px 13px; border: 1px solid rgba(74, 222, 128, 0.25);
+            border-radius: var(--radius-sm); font-size: 0.92rem;
+            background: #080E0C; color: var(--text-title); font-family: inherit;
         }
+        .form-success-msg { display: none; color: #4ADE80; font-weight: 600; margin-top: 16px; font-size: 0.92rem; }
 
-        .modal-form {
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-            text-align: left;
-            margin-top: 20px;
-        }
-
-        .form-group {
-            display: flex;
-            flex-direction: column;
-            gap: 4px;
-        }
-
-        .form-group label {
-            font-size: 0.78rem;
-            font-weight: 600;
-            color: var(--text-title);
-        }
-
-        .form-group input {
-            padding: 12px 14px;
-            border: 1px solid var(--border-subtle);
-            border-radius: var(--radius-sm);
-            font-size: 0.9rem;
-            outline: none;
-            background: var(--bg-main);
-        }
-
-        .form-group input:focus {
-            border-color: var(--cta-primary);
-        }
-
-        .btn-gift {
-            background: var(--cta-primary);
-            color: #FFFFFF;
-            padding: 14px 30px;
-            border-radius: var(--radius-pill);
-            text-decoration: none;
-            font-weight: 600;
-            display: inline-block;
-            margin-top: 10px;
-            width: 100%;
-            border: none;
-            cursor: pointer;
-            font-size: 0.95rem;
-            box-shadow: var(--shadow-cta);
-            transition: background 0.3s, transform 0.2s;
-        }
-
-        .btn-gift:hover {
-            background: var(--cta-hover);
-        }
-
-        .form-success-msg {
-            display: none;
-            color: var(--badge-bg);
-            font-weight: 600;
-            margin-top: 15px;
-            font-size: 0.95rem;
-        }
-
-        /* ----- 12. CONTROLES FLOTANTES ----- */
+        /* ----- FLOTANTES & FOOTER ----- */
         .floating-controls {
-            position: fixed;
-            bottom: 30px;
-            right: 30px;
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-            z-index: 1500;
-            align-items: flex-end;
+            position: fixed; bottom: 18px; right: 18px;
+            display: flex; flex-direction: column; gap: 10px; z-index: 1500; align-items: flex-end;
         }
-
         .btn-float-top {
-            width: 46px;
-            height: 46px;
-            background: var(--text-title);
-            color: #ffffff;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-decoration: none;
-            font-size: 1.2rem;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
-            transition: all 0.3s;
+            width: 42px; height: 42px; background: #142620; color: var(--text-title);
+            border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            text-decoration: none; font-size: 1.15rem; border: 1px solid rgba(74, 222, 128, 0.28);
         }
-
-        .btn-float-top:hover {
-            background: var(--cta-primary);
-            transform: translateY(-3px);
-        }
-
         .btn-float-wa {
-            background: var(--accent-wa);
-            color: white;
-            padding: 12px 24px;
-            border-radius: var(--radius-pill);
-            text-decoration: none;
-            font-weight: 600;
-            font-size: 0.9rem;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.3);
-            transition: all 0.3s ease;
-        }
-
-        .btn-float-wa:hover {
-            background: var(--accent-wa-hover);
-            transform: scale(1.05);
+            background: var(--accent-wa); color: #051A0E; padding: 11px 18px;
+            border-radius: var(--radius-pill); text-decoration: none; font-weight: 700; font-size: 0.86rem;
         }
 
         footer {
-            background: var(--text-title);
-            color: #A1A1AA;
-            text-align: center;
-            padding: 45px 20px;
-            font-size: 0.88rem;
-            border-top: 1px solid #27272A;
+            background: #050908; color: var(--text-muted); text-align: center;
+            padding: 38px 20px 84px 20px; font-size: 0.86rem; border-top: 1px solid rgba(74, 222, 128, 0.12);
         }
+        footer a { color: #86EFAC; text-decoration: none; }
+        .disclaimer { font-size: 0.78rem; max-width: 820px; margin: 14px auto 0 auto; line-height: 1.5; }
 
-        footer a { color: #FEF08A; text-decoration: none; }
-        footer a:hover { text-decoration: underline; }
-
-        /* ----- RESPONSIVE / ADAPTACIÓN MÓVIL Y MENÚ HAMBURGUESA ----- */
         @media (max-width: 991px) {
-            .hamburger-btn {
-                display: flex;
-            }
-
+            .hamburger-btn { display: flex; }
             .nav-links {
-                position: fixed;
-                top: 73px;
-                left: -100%;
-                width: 100%;
-                height: calc(100vh - 73px);
-                background: rgba(255, 253, 249, 0.98);
-                backdrop-filter: blur(20px);
-                -webkit-backdrop-filter: blur(20px);
-                flex-direction: column;
-                align-items: center;
-                justify-content: flex-start;
-                padding-top: 40px;
-                gap: 25px;
-                transition: left 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-                box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+                position: fixed; top: var(--nav-height); left: -100%; width: 100%;
+                height: calc(100vh - var(--nav-height)); background: rgba(8, 14, 12, 0.98);
+                flex-direction: column; align-items: center; padding-top: 38px; gap: 24px;
+                transition: left 0.35s ease;
             }
-
-            .nav-links.active {
-                left: 0;
-            }
-
-            .nav-links a {
-                font-size: 1.1rem;
-                font-weight: 600;
-            }
-
-            .hero-slider { height: 480px; }
-            .slide h1 { font-size: 2.1rem; }
-            .section-title { font-size: 1.9rem; }
-            .business-wrapper, .closing-wrapper { padding: 45px 25px; }
+            .nav-links.active { left: 0; }
+            .nav-links a { font-size: 1.1rem; font-weight: 600; }
+            .btn-wa-header { padding: 8px 14px; font-size: 0.78rem; }
+            .slider-arrow { display: none; }
+            .business-wrapper { padding: 34px 18px; }
         }
     </style>
 </head>
 <body id="inicio">
 
-    <!-- NAVBAR SUPERIOR -->
-    <nav class="navbar">
-        <a href="#inicio" class="logo">HGW Latam by DC pro</a>
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+    <nav class="navbar" aria-label="Navegación principal">
+        <a href="#inicio" class="logo">HGW Latam <span>by DC pro</span></a>
         <div class="nav-right">
             <ul class="nav-links" id="navLinks">
-                <li><a href="#tendencia">Más Solicitados</a></li>
-                <li><a href="#prevencion">Prevención</a></li>
-                <li><a href="#testimonios">Historias</a></li>
+                <li><a href="#tendencia">Productos</a></li>
+                <li><a href="#prevencion">Ingredientes</a></li>
                 <li><a href="#combos">Combos</a></li>
-                <li><a href="#categorias">Categorías</a></li>
-                <li><a href="#nuevos">Lo Nuevo</a></li>
-                <li><a href="#negocio">Oportunidad</a></li>
+                <li><a href="#categorias">5 Líneas</a></li>
+                <li><a href="#negocio">Team Elite</a></li>
             </ul>
-            <a href="https://wa.me/573041222672?text=Hola%20Daniel,%20deseo%20asesoría" class="btn-wa-header" target="_blank">💬 WhatsApp</a>
-            <button class="hamburger-btn" id="hamburgerBtn" aria-label="Abrir menú de navegación">
-                <span></span>
-                <span></span>
-                <span></span>
+            <a href="https://wa.me/573041222672?text=Hola%20Daniel,%20vengo%20de%20tu%20web%20(origen%3Dheader)%20y%20deseo%20asesor%C3%ADa." class="btn-wa-header" target="_blank" rel="noopener noreferrer">💬 WhatsApp</a>
+            <button class="hamburger-btn" id="hamburgerBtn" aria-label="Abrir menú" aria-expanded="false" aria-controls="navLinks">
+                <span></span><span></span><span></span>
             </button>
         </div>
     </nav>
 
-    <!-- 1. BANNER ROTATIVO (HERO SLIDER) CON AJUSTES APROBADOS -->
-    <div class="hero-slider">
-        <div class="slider-track">
-            <!-- Slide 1: Pregunta Incisiva / Ruptura -->
+    <header class="hero-slider" id="heroSlider" aria-roledescription="carousel" aria-label="Presentación principal">
+        <button class="slider-arrow prev" id="prevSlide" aria-label="Anterior">‹</button>
+        <div class="slider-track" id="sliderTrack">
             <div class="slide slide-1">
-                <h1>¿Cansada a diario aunque supuestamente duermas bien?</h1>
-                <p>El cansancio crónico, la inflamación y los problemas de piel no son normales. Devuélvele el equilibrio a tu cuerpo con nutrición de alta pureza.</p>
-                <a href="#tendencia" class="btn-slide-cta">Ver productos recomendados</a>
+                <span class="slide-kicker">Bienestar diario • HGW Colombia & Latam</span>
+                <h1>¿Cansada a diario aunque duermas tus horas?</h1>
+                <p>Mejora tu rutina de cuidado personal, descanso y energía con productos botánicos y de uso diario, pensados para toda tu familia.</p>
+                <div class="hero-actions">
+                    <a href="#tendencia" class="btn-slide-cta">Ver productos recomendados</a>
+                    <button type="button" class="btn-slide-ghost js-open-guide">Recibir catálogo 2026</button>
+                </div>
             </div>
-            <!-- Slide 2: Transformación -->
             <div class="slide slide-2">
-                <h1>Salud real que se siente por dentro y se nota por fuera.</h1>
-                <p>Fórmulas botánicas diseñadas para resolver el problema desde la raíz, no solo para disfrazar los síntomas.</p>
-                <a href="#tendencia" class="btn-slide-cta">Explorar la tienda</a>
+                <span class="slide-kicker">Comunidad Team Elite</span>
+                <div class="hero-h2">Construye un ingreso flexible compartiendo bienestar.</div>
+                <p>Un sistema práctico y duplicable para vender desde casa con redes sociales, acompañamiento paso a paso y equipo activo.</p>
+                <div class="hero-actions">
+                    <a href="#negocio" class="btn-slide-cta">Conocer la oportunidad</a>
+                    <a href="https://wa.me/573041222672?text=Hola%20Daniel,%20quiero%20info%20del%20negocio%20Team%20Elite%20(origen%3Dhero_negocio)." class="btn-slide-ghost" target="_blank" rel="noopener noreferrer">Hablar por WhatsApp</a>
+                </div>
             </div>
+        </div>
+        <button class="slider-arrow next" id="nextSlide" aria-label="Siguiente">›</button>
+        <div class="slider-controls">
+            <button class="slider-dot active" data-slide="0" aria-label="Ir a diapositiva 1"></button>
+            <button class="slider-dot" data-slide="1" aria-label="Ir a diapositiva 2"></button>
+        </div>
+    </header>
+
+    <!-- MARQUESINA HORIZONTAL CONTINUA -->
+    <div class="marquee-strip" aria-hidden="true">
+        <div class="marquee-track">
+            <span>Bienestar diario HGW</span><i class="marquee-dot"></i>
+            <span>Cuidado íntimo con anión</span><i class="marquee-dot"></i>
+            <span>Energía con arándanos azules</span><i class="marquee-dot"></i>
+            <span>Descanso con turmalina</span><i class="marquee-dot"></i>
+            <span>Comunidad Team Elite</span><i class="marquee-dot"></i>
+            <span>Bienestar diario HGW</span><i class="marquee-dot"></i>
+            <span>Cuidado íntimo con anión</span><i class="marquee-dot"></i>
+            <span>Energía con arándanos azules</span><i class="marquee-dot"></i>
+            <span>Descanso con turmalina</span><i class="marquee-dot"></i>
+            <span>Comunidad Team Elite</span><i class="marquee-dot"></i>
         </div>
     </div>
 
-    <!-- 2. TRES PILARES INICIALES (RAZONES DE CONFIANZA Y CULTURA) -->
-    <div class="pillars-wrapper">
-        <div class="pillars-grid">
-            <div class="pillar-card">
-                <h3>🧪 Máxima Absorción Celular</h3>
-                <p>Fórmulas puras procesadas para que tu cuerpo realmente absorba los nutrientes en lugar de desecharlos.</p>
-            </div>
-            <div class="pillar-card">
-                <h3>🌱 Solución Desde la Raíz</h3>
-                <p>No tapamos síntomas. Nuestros extractos trabajan en desinflamar, detoxificar y equilibrar tu organismo.</p>
-            </div>
-            <div class="pillar-card">
-                <h3>🛡️ Calidad Certificada & Segura</h3>
-                <p>Respaldado por certificaciones internacionales. Cuidado libre de tóxicos y seguro para toda tu familia.</p>
-            </div>
+    <!-- SEGUNDO TEXTO HORIZONTAL SEPARADO Y SIN NUMERACIÓN -->
+    <div class="h-parallax-wrap" aria-hidden="true">
+        <div class="h-parallax-track" id="hParallaxTrack">
+            <span class="h-parallax-pill">Energía</span>
+            <span class="h-parallax-pill">Descanso</span>
+            <span class="h-parallax-pill">Cuidado Íntimo</span>
+            <span class="h-parallax-pill">Team Elite</span>
+            <span class="h-parallax-pill">Bienestar Real</span>
+            <span class="h-parallax-pill">Energía</span>
+            <span class="h-parallax-pill">Descanso</span>
+            <span class="h-parallax-pill">Cuidado Íntimo</span>
+            <span class="h-parallax-pill">Team Elite</span>
+            <span class="h-parallax-pill">Bienestar Real</span>
         </div>
     </div>
 
-    <!-- 3. LISTADO DE PRODUCTOS MÁS SOLICITADOS (6 PRODUCTOS CON COPYS Y BADGES EXACTOS) -->
-    <section class="section-block bg-slate-soft glow-bg-section" id="tendencia">
+    <section class="split-intent-wrapper" aria-label="Elige tu camino">
+        <div class="split-intent-grid">
+            <div class="intent-card reveal-left">
+                <div>
+                    <h2>🛍️ Quiero productos para mí o mi familia</h2>
+                    <p>Explora los más solicitados según tu necesidad y pide asesoría directa.</p>
+                </div>
+                <a href="#tendencia" class="btn-buy">Explorar catálogo y combos</a>
+            </div>
+            <div class="intent-card business reveal-right">
+                <div>
+                    <h2>🚀 Quiero generar ingresos con Team Elite</h2>
+                    <p>Aprende a comercializar productos de consumo diario con plan de 10 días y soporte en vivo.</p>
+                </div>
+                <a href="#negocio" class="btn-buy">Ver cómo funciona el negocio</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-block bg-dark-base" aria-label="Diferenciales">
         <div class="container">
-            <div class="section-header">
-                <span class="section-tag">Alta Demanda</span>
+            <div class="pillars-grid">
+                <div class="pillar-card reveal delay-1">
+                    <h3>🌿 Uso Diario y Práctico</h3>
+                    <p style="color: var(--text-muted);">Productos pensados para integrarse fácilmente en tu rutina: higiene, bebidas funcionales y cuidado personal.</p>
+                </div>
+                <div class="pillar-card reveal delay-2">
+                    <h3>🤝 Asesoría Personalizada</h3>
+                    <p style="color: var(--text-muted);">Te ayudamos a elegir el producto o combo adecuado según tu objetivo, sin compras innecesarias.</p>
+                </div>
+                <div class="pillar-card reveal delay-3">
+                    <h3>📲 Sistema Duplicable</h3>
+                    <p style="color: var(--text-muted);">Si deseas emprender, cuentas con guías claras, material visual y soporte de Comunidad Team Elite.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-block" id="tendencia" data-theme="all">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-tag" id="categoryTag">Alta Demanda • Todas las líneas</span>
                 <h2 class="section-title">Productos Más Solicitados</h2>
-                <p style="color: var(--text-body);">Selección especializada formulada para brindar soluciones reales desde la raíz.</p>
+                <p>Cada categoría cambia su tonalidad verde oscura y su acento para distinguirlas al instante.</p>
             </div>
 
-            <div class="products-grid-3">
-                <!-- Producto 1: Toallas de Día -->
-                <div class="product-card">
-                    <div>
-                        <div class="product-img-box">[ Imagen HD Toallas de Día ]</div>
-                        <div class="product-hook">"Dile adiós a la irritación y a la humedad molesta durante tu periodo."</div>
-                        <h4>Toallas de Día</h4>
-                        <p>La mayoría de las toallas sanitarias usan plásticos que atrapan la humedad y alteran tu pH. Diseñadas con algodón 100% puro y una banda de aniones, estas toallas eliminan bacterias y olores de forma natural, garantizando máxima absorción, frescura y protección sin irritar tu piel.</p>
-                        <div class="badges-container">
-                            <span class="badge-pill">Algodón 100% Puro</span>
-                            <span class="badge-pill">Banda de Aniones</span>
-                            <span class="badge-pill">Sin Plástico Rígido</span>
-                        </div>
-                    </div>
-                    <a href="https://wa.me/573041222672?text=Solicito%20Toallas%20de%20D%C3%ADa" class="btn-buy" target="_blank">Pedir por WhatsApp</a>
-                </div>
+            <div class="filter-bar reveal" role="tablist" aria-label="Filtrar productos por categoría">
+                <button class="filter-btn active" data-filter="all">Todos</button>
+                <button class="filter-btn" data-filter="intimo">Cuidado Íntimo</button>
+                <button class="filter-btn" data-filter="energia">Energía y Vista</button>
+                <button class="filter-btn" data-filter="descanso">Descanso y Bienestar</button>
+            </div>
 
-                <!-- Producto 2: Protectores Diarios con Anión -->
-                <div class="product-card">
+            <div class="products-grid-3" id="productsGrid">
+                <article class="product-card" data-category="intimo">
                     <div>
-                        <div class="product-img-box">[ Imagen HD Protectores Diarios ]</div>
-                        <div class="product-hook">"El problema no es usar protector: es usar protectores de plástico."</div>
-                        <h4>Protectores Diarios con Anión</h4>
-                        <p>Los comerciales asfixian tu zona íntima y causan infecciones. Con algodón 100% transpirable y cinta de aniones, estos protectores desintoxican la zona, eliminan bacterias y dejan respirar tu piel con total frescura.</p>
+                        <div class="product-visual"><span class="emoji">🌸</span><span>Toallas de Día</span></div>
+                        <div class="product-hook">Frescura y suavidad durante tu periodo.</div>
+                        <h3>Toallas de Día con Anión</h3>
+                        <p>Diseñadas con capa suave de algodón y banda de aniones para brindar comodidad y sensación de frescura.</p>
                         <div class="badges-container">
-                            <span class="badge-pill">Algodón Transpirable</span>
-                            <span class="badge-pill">Efecto Aniónico</span>
-                            <span class="badge-pill">Protección Anti-Infecciones</span>
+                            <span class="badge-pill">Algodón suave</span>
+                            <span class="badge-pill">Banda de aniones</span>
                         </div>
                     </div>
-                    <a href="https://wa.me/573041222672?text=Solicito%20Protectores%20Diarios" class="btn-buy" target="_blank">Pedir por WhatsApp</a>
-                </div>
+                    <a href="https://wa.me/573041222672?text=Hola%20Daniel,%20quiero%20precio%20de%20Toallas%20de%20D%C3%ADa%20(origen%3Dprod_toallas)." class="btn-buy" target="_blank" rel="noopener noreferrer">Pedir por WhatsApp</a>
+                </article>
 
-                <!-- Producto 3: Jabón de Turmalina -->
-                <div class="product-card">
+                <article class="product-card" data-category="intimo">
                     <div>
-                        <div class="product-img-box">[ Imagen HD Jabón de Turmalina ]</div>
-                        <div class="product-hook">"¿Sabías que un jabón puede quitarte el estrés acumulado y ayudarte a dormir mejor?"</div>
-                        <h4>Jabón de Turmalina</h4>
-                        <p>No es solo lavar tu cuerpo: es liberar la carga del día. Los minerales de la turmalina ayudan a relajar la tensión corporal y calmar la fatiga nocturna, preparándote para un descanso verdaderamente reparador mientras dejan tu piel completamente limpia y libre de impurezas.</p>
+                        <div class="product-visual"><span class="emoji">💧</span><span>Protectores Diarios</span></div>
+                        <div class="product-hook">Cuidado ligero y transpirable para todos los días.</div>
+                        <h3>Protectores Diarios con Anión</h3>
+                        <p>Textura cómoda y respirable con cinta de aniones, ideales para acompañar tu higiene íntima diaria.</p>
                         <div class="badges-container">
-                            <span class="badge-pill">Libera Estrés</span>
-                            <span class="badge-pill">Prepara el Descanso</span>
-                            <span class="badge-pill">Limpieza Mineral</span>
+                            <span class="badge-pill">Transpirables</span>
+                            <span class="badge-pill">Uso diario</span>
                         </div>
                     </div>
-                    <a href="https://wa.me/573041222672?text=Solicito%20Jab%C3%B3n%20de%20Turmalina" class="btn-buy" target="_blank">Pedir por WhatsApp</a>
-                </div>
+                    <a href="https://wa.me/573041222672?text=Hola%20Daniel,%20quiero%20precio%20de%20Protectores%20Diarios%20(origen%3Dprod_protectores)." class="btn-buy" target="_blank" rel="noopener noreferrer">Pedir por WhatsApp</a>
+                </article>
 
-                <!-- Producto 4: BlueBerry Candy -->
-                <div class="product-card">
+                <article class="product-card" data-category="descanso">
                     <div>
-                        <div class="product-img-box">[ Imagen HD BlueBerry Candy ]</div>
-                        <div class="product-hook">"¿Sufres de vista cansada por las pantallas?"</div>
-                        <h4>BlueBerry Candy</h4>
-                        <p>El ardor y la resequedad ocular son causados por la luz azul. Con extracto concentrado de arándano, estos caramelos protegen tu retina, alivian la fatiga visual y cuidan tu vista de forma deliciosa.</p>
+                        <div class="product-visual"><span class="emoji">🧼</span><span>Jabón de Turmalina</span></div>
+                        <div class="product-hook">Convierte tu ducha nocturna en un momento de calma.</div>
+                        <h3>Jabón de Turmalina</h3>
+                        <p>Limpieza profunda enriquecida con minerales de turmalina para dejar la piel suave al final del día.</p>
                         <div class="badges-container">
-                            <span class="badge-pill">Escudo Luz Azul</span>
-                            <span class="badge-pill">Alivia la Fatiga Ocular</span>
-                            <span class="badge-pill">Antioxidante Natural</span>
+                            <span class="badge-pill">Limpieza diaria</span>
+                            <span class="badge-pill">Rutina nocturna</span>
                         </div>
                     </div>
-                    <a href="https://wa.me/573041222672?text=Solicito%20BlueBerry%20Candy" class="btn-buy" target="_blank">Pedir por WhatsApp</a>
-                </div>
+                    <a href="https://wa.me/573041222672?text=Hola%20Daniel,%20quiero%20precio%20de%20Jab%C3%B3n%20de%20Turmalina%20(origen%3Dprod_jabon)." class="btn-buy" target="_blank" rel="noopener noreferrer">Pedir por WhatsApp</a>
+                </article>
 
-                <!-- Producto 5: Lactiberry -->
-                <div class="product-card">
+                <article class="product-card" data-category="energia">
                     <div>
-                        <div class="product-img-box">[ Imagen HD Lactiberry ]</div>
-                        <div class="product-hook">"Protege tu digestión y tus vías urinarias en una sola toma."</div>
-                        <h4>Lactiberry</h4>
-                        <p>Refuerza tus defensas de forma natural. Su combinación de arándanos, producto lácteo protector y té negro aporta antioxidantes y cultivos que equilibran tu intestino, mejoran la digestión y previenen molestias urinarias.</p>
+                        <div class="product-visual"><span class="emoji">🫐</span><span>BlueBerry Candy</span></div>
+                        <div class="product-hook">¿Muchas horas frente a pantallas?</div>
+                        <h3>BlueBerry Candy</h3>
+                        <p>Caramelos funcionales con extracto de arándano azul, prácticos para llevar contigo.</p>
                         <div class="badges-container">
-                            <span class="badge-pill">Protección Urinaria</span>
-                            <span class="badge-pill">Té Negro y Arándanos</span>
-                            <span class="badge-pill">Equilibrio Digestivo</span>
+                            <span class="badge-pill">Arándano azul</span>
+                            <span class="badge-pill">Práctico</span>
                         </div>
                     </div>
-                    <a href="https://wa.me/573041222672?text=Solicito%20Lactiberry" class="btn-buy" target="_blank">Pedir por WhatsApp</a>
-                </div>
+                    <a href="https://wa.me/573041222672?text=Hola%20Daniel,%20quiero%20precio%20de%20BlueBerry%20Candy%20(origen%3Dprod_candy)." class="btn-buy" target="_blank" rel="noopener noreferrer">Pedir por WhatsApp</a>
+                </article>
 
-                <!-- Producto 6: Plantillas de Turmalina -->
-                <div class="product-card">
+                <article class="product-card" data-category="energia">
                     <div>
-                        <div class="product-img-box">[ Imagen HD Plantillas de Turmalina ]</div>
-                        <div class="product-hook">"Camina sin dolor y olvídate de las piernas pesadas."</div>
-                        <h4>Plantillas de Turmalina</h4>
-                        <p>Estar de pie todo el día no tiene por qué agotar tu cuerpo. Con nódulos de turmalina que estimulan la microcirculación y dan un masaje acupresor en cada paso, estas plantillas desinflaman, alivian el cansancio y devuelven la ligereza a tus pies.</p>
+                        <div class="product-visual"><span class="emoji">🍵</span><span>Lactiberry</span></div>
+                        <div class="product-hook">Acompaña tu bienestar digestivo cada día.</div>
+                        <h3>Lactiberry</h3>
+                        <p>Bebida con mezcla de arándanos y té negro para sumar variedad práctica a tu rutina.</p>
                         <div class="badges-container">
-                            <span class="badge-pill">Acupresión Mineral</span>
-                            <span class="badge-pill">Mejora la Circulación</span>
-                            <span class="badge-pill">Alivio de Fatiga</span>
+                            <span class="badge-pill">Té negro y arándanos</span>
+                            <span class="badge-pill">Bienestar diario</span>
                         </div>
                     </div>
-                    <a href="https://wa.me/573041222672?text=Solicito%20Plantillas%20de%20Turmalina" class="btn-buy" target="_blank">Pedir por WhatsApp</a>
-                </div>
+                    <a href="https://wa.me/573041222672?text=Hola%20Daniel,%20quiero%20precio%20de%20Lactiberry%20(origen%3Dprod_lactiberry)." class="btn-buy" target="_blank" rel="noopener noreferrer">Pedir por WhatsApp</a>
+                </article>
+
+                <article class="product-card" data-category="descanso">
+                    <div>
+                        <div class="product-visual"><span class="emoji">👟</span><span>Plantillas de Turmalina</span></div>
+                        <div class="product-hook">Más confort al caminar o trabajar de pie.</div>
+                        <h3>Plantillas de Turmalina</h3>
+                        <p>Diseñadas con nódulos de turmalina para ofrecer sensación de masaje en jornadas largas.</p>
+                        <div class="badges-container">
+                            <span class="badge-pill">Efecto masaje</span>
+                            <span class="badge-pill">Confort diario</span>
+                        </div>
+                    </div>
+                    <a href="https://wa.me/573041222672?text=Hola%20Daniel,%20quiero%20precio%20de%20Plantillas%20de%20Turmalina%20(origen%3Dprod_plantillas)." class="btn-buy" target="_blank" rel="noopener noreferrer">Pedir por WhatsApp</a>
+                </article>
             </div>
         </div>
     </section>
 
-    <!-- SECCIÓN SALUD PREVENTIVA Y CIENCIA -->
-    <section class="section-block bg-emerald-soft" id="prevencion">
+    <section class="section-block bg-dark-ciencia" id="prevencion">
         <div class="container">
-            <div class="section-header">
-                <span class="section-tag">Enfoque Clínico y Preventivo</span>
-                <h2 class="section-title">La Ciencia de la Prevención Activa</h2>
-                <p style="color: var(--text-body);">La medicina moderna demuestra que la neutralización diaria de los radicales libres y la optimización celular son el núcleo de una salud duradera.</p>
+            <div class="section-header reveal">
+                <span class="section-tag">Ingredientes Clave</span>
+                <h2 class="section-title">¿Por qué destacan nuestras líneas?</h2>
+                <p>Ingredientes de origen natural en formatos prácticos para tu rutina.</p>
             </div>
-
             <div class="science-grid">
-                <div class="science-card">
-                    <div class="img-placeholder" style="background-image: url('https://images.unsplash.com/photo-1518152006812-edab29b069ac?auto=format&fit=crop&w=800&q=80');">
-                        <div class="img-overlay-science">Biotecnología Celular</div>
+                <div class="science-card reveal-left delay-1">
+                    <div class="science-img" style="background-image: url('https://images.unsplash.com/photo-1518152006812-edab29b069ac?auto=format&fit=crop&w=800&q=80');">
+                        <div class="science-overlay">01 / Mineral natural</div>
                     </div>
-                    <div class="science-card-body">
-                        <h3>Biotecnología de la Turmalina</h3>
-                        <p>Desde la perspectiva física y médica, la turmalina emite de forma natural infrarrojo lejano y aniones. Esta tecnología favorece la vasodilatación capilar, optimiza la microcirculación local y ayuda a disminuir procesos inflamatorios en tejidos corporales.</p>
-                    </div>
-                </div>
-
-                <div class="science-card">
-                    <div class="img-placeholder" style="background-image: url('https://images.unsplash.com/photo-1498557850523-fd3d118b962e?auto=format&fit=crop&w=800&q=80');">
-                        <div class="img-overlay-science">Antioxidantes Activos</div>
-                    </div>
-                    <div class="science-card-body">
-                        <h3>Arándanos Azules Canadienses</h3>
-                        <p>Contienen una altísima densidad de antocianinas y flavonoides activos de alta absorción. Estas moléculas bioactivas actúan neutralizando el estrés oxidativo celular, protegiendo eficazmente el sistema cardiovascular y la microcirculación retiniana.</p>
+                    <div class="science-body">
+                        <h3>Turmalina y Aniones</h3>
+                        <p>Presentes en jabones y plantillas para una experiencia sensorial de confort.</p>
                     </div>
                 </div>
-
-                <div class="science-card">
-                    <div class="img-placeholder" style="background-image: url('https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=800&q=80');">
-                        <div class="img-overlay-science">Nanotecnología de Consumo</div>
+                <div class="science-card reveal-scale delay-2">
+                    <div class="science-img" style="background-image: url('https://images.unsplash.com/photo-1498557850523-fd3d118b962e?auto=format&fit=crop&w=800&q=80');">
+                        <div class="science-overlay">02 / Antioxidantes naturales</div>
                     </div>
-                    <div class="science-card-body">
-                        <h3>Bebidas y Mezclas Funcionales</h3>
-                        <p>La infusión gourmet combinada con Ganoderma Lucidum y nanotecnología permite una asimilación biológica superior de polisacáridos y triterpenos, optimizando el sistema inmunológico adaptativo sin alterar tu ritmo diario habitual.</p>
+                    <div class="science-body">
+                        <h3>Arándanos Azules</h3>
+                        <p>Fuente natural de antocianinas en bebidas y caramelos funcionales.</p>
+                    </div>
+                </div>
+                <div class="science-card reveal-right delay-3">
+                    <div class="science-img" style="background-image: url('https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=800&q=80');">
+                        <div class="science-overlay">03 / Bebidas funcionales</div>
+                    </div>
+                    <div class="science-body">
+                        <h3>Ganoderma Lucidum</h3>
+                        <p>Bebidas gourmet de fácil preparación para tu día a día.</p>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- HISTORIAS DE TRANSFORMACIÓN (VIDEOS REELS/SHORTS) -->
-    <section class="section-block bg-white glow-bg-section" id="testimonios">
+    <section class="section-block bg-dark-combos" id="combos">
         <div class="container">
-            <div class="section-header">
-                <span class="section-tag">Prueba Social Directa</span>
-                <h2 class="section-title">Historias de Transformación Real</h2>
-                <p style="color: var(--text-body);">Conoce los testimonios en formato de video vertical de personas que optimizaron su salud y transformaron sus vidas.</p>
+            <div class="section-header reveal">
+                <span class="section-tag">Ahorro y Rutina</span>
+                <h2 class="section-title">Combos Recomendados</h2>
+                <p>Paquetes pensados para combinar productos complementarios.</p>
             </div>
-
-            <div class="video-grid-3">
-                <div class="video-card-vertical">
-                    <div class="video-overlay-details">
-                        <div class="play-btn">▶</div>
-                        <h5 style="font-weight: 700; margin-bottom: 5px;">Testimonio Bienestar Femenino</h5>
-                        <p style="font-size: 0.78rem; opacity: 0.8;">"Alivio y tecnología de aniones"</p>
-                    </div>
-                </div>
-
-                <div class="video-card-vertical">
-                    <div class="video-overlay-details">
-                        <div class="play-btn">▶</div>
-                        <h5 style="font-weight: 700; margin-bottom: 5px;">Testimonio Energía y Vitalidad</h5>
-                        <p style="font-size: 0.78rem; opacity: 0.8;">"Mi rutina diaria con antioxidantes"</p>
-                    </div>
-                </div>
-
-                <div class="video-card-vertical">
-                    <div class="video-overlay-details">
-                        <div class="play-btn">▶</div>
-                        <h5 style="font-weight: 700; margin-bottom: 5px;">Testimonio Emprendimiento HGW</h5>
-                        <p style="font-size: 0.78rem; opacity: 0.8;">"Propósito, tiempo y libertad familiar"</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- SECCIÓN COMBOS RECOMENDADOS -->
-    <section class="section-block bg-yellow-soft" id="combos">
-        <div class="container">
-            <div class="section-header">
-                <span class="section-tag">Ahorro y Sinergia</span>
-                <h2 class="section-title">Combos de Consumo Inteligente</h2>
-                <p style="color: var(--text-body);">Sinergias integrales de productos con descuento para un abordaje completo y un óptimo ahorro familiar.</p>
-            </div>
-
-            <div class="products-grid-3" style="max-width: 1000px; margin: 0 auto;">
-                <div class="product-card">
-                    <div>
-                        <div class="product-img-box">[ Combo Salud Femenina HD ]</div>
-                        <div class="product-hook">"Protección menstrual integral e higiénica"</div>
-                        <h4>Combo Salud Femenina</h4>
-                        <p>Incluye Toallas Día, Protectores Diarios y Jabón de Turmalina. Diseñado para un cuidado menstrual fisiológico y libre de componentes sintéticos.</p>
-                    </div>
-                    <a href="https://wa.me/573041222672?text=Solicito%20Combo%20Salud%20Femenina" class="btn-buy" target="_blank">Pedir Combo por WhatsApp</a>
-                </div>
-
-                <div class="product-card">
-                    <div>
-                        <div class="product-img-box">[ Combo Energía Diaria HD ]</div>
-                        <div class="product-hook">"Rendimiento físico y mental diario"</div>
-                        <h4>Combo Energía Diaria</h4>
-                        <p>Incluye Berry Coffee y caramelos BlueBerry Candy. Energía constante y de liberación natural sin efectos estimulantes secundarios sobre el sistema nervioso.</p>
-                    </div>
-                    <a href="https://wa.me/573041222672?text=Solicito%20Combo%20Energia%20Diaria" class="btn-buy" target="_blank">Pedir Combo por WhatsApp</a>
-                </div>
-
-                <div class="product-card">
-                    <div>
-                        <div class="product-img-box">[ Combo Refuerzo Defensas HD ]</div>
-                        <div class="product-hook">"Fortalece tu flora y sistema inmune"</div>
-                        <h4>Combo Refuerzo Defensas</h4>
-                        <p>Combina Ganoderma Coffee de alta pureza con Lactiberry. Equilibra la microbiota intestinal promoviendo una barrera inmunológica vigorosa.</p>
-                    </div>
-                    <a href="https://wa.me/573041222672?text=Solicito%20Combo%20Refuerzo%20Defensas" class="btn-buy" target="_blank">Pedir Combo por WhatsApp</a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- SECCIÓN CATEGORÍAS PRINCIPALES -->
-    <section class="section-block bg-green-soft" id="categorias">
-        <div class="container">
-            <div class="section-header">
-                <span class="section-tag">Nuestras Líneas de Éxito</span>
-                <h2 class="section-title">Las 5 Categorías Principales HGW</h2>
-                <p style="color: var(--text-body);">Haz clic en cualquiera de nuestras categorías científicamente desarrolladas para explorar cada gama completa.</p>
-            </div>
-
-            <div class="categories-5-grid">
-                <a href="categoria-alimentos.html" class="category-item-card">
-                    <div class="cat-icon-wrapper">☕</div>
-                    <h4>Alimentos & Energía Diaria</h4>
-                </a>
-                <a href="categoria-higiene.html" class="category-item-card">
-                    <div class="cat-icon-wrapper">🧴</div>
-                    <h4>Higiene & Cuidado Personal</h4>
-                </a>
-                <a href="categoria-belleza.html" class="category-item-card">
-                    <div class="cat-icon-wrapper">✨</div>
-                    <h4>Belleza, Skin Care & Regeneración</h4>
-                </a>
-                <a href="categoria-suplementacion.html" class="category-item-card">
-                    <div class="cat-icon-wrapper">🌿</div>
-                    <h4>Salud Interna & Suplementación</h4>
-                </a>
-                <a href="categoria-bienestar.html" class="category-item-card">
-                    <div class="cat-icon-wrapper">🏡</div>
-                    <h4>Bienestar Avanzado & Estilo de Vida</h4>
-                </a>
-            </div>
-        </div>
-    </section>
-
-    <!-- SECCIÓN LO NUEVO -->
-    <section class="section-block bg-indigo-soft" id="nuevos">
-        <div class="container">
-            <div class="section-header">
-                <span class="section-tag">Últimas Innovaciones</span>
-                <h2 class="section-title">Lo Más Nuevo en HGW Colombia</h2>
-                <p style="color: var(--text-body);">Explora nuestros lanzamientos más recientes y descubre los desarrollos biotecnológicos en camino.</p>
-            </div>
-
             <div class="products-grid-3">
-                <div class="product-card">
+                <div class="product-card reveal-scale delay-1" data-category="intimo">
                     <div>
-                        <div class="product-img-box">[ Imagen HD Nuevo Candy ]</div>
-                        <div class="product-hook">"Fórmula mejorada antioxidante"</div>
-                        <h4>Nuevos Candy de Arándanos</h4>
-                        <p>Formulación de caramelos funcionales mejorada con mayor concentración de antocianinas y un práctico envase de dosificación.</p>
+                        <div class="product-visual"><span class="emoji">✨</span><span>Combo Cuidado Femenino</span></div>
+                        <div class="product-hook">Tu rutina íntima y de descanso completa.</div>
+                        <h3>Combo Salud Femenina</h3>
+                        <p>Toallas de Día, Protectores Diarios y Jabón de Turmalina.</p>
                     </div>
-                    <a href="https://wa.me/573041222672?text=Consultar%20Nuevos%20Candy" class="btn-buy" target="_blank">Consultar por WhatsApp</a>
+                    <a href="https://wa.me/573041222672?text=Hola%20Daniel,%20quiero%20info%20del%20Combo%20Salud%20Femenina%20(origen%3Dcombo_femenino)." class="btn-buy" target="_blank" rel="noopener noreferrer">Pedir Combo por WhatsApp</a>
                 </div>
-
-                <div class="product-card" style="background: rgba(255, 255, 255, 0.7); opacity: 0.9;">
+                <div class="product-card reveal-scale delay-2" data-category="energia">
                     <div>
-                        <div class="product-img-box" style="border-style: dotted;">Próximo Lanzamiento 2026</div>
-                        <div class="product-hook">"Innovación biotecnológica"</div>
-                        <h4>Lanzamiento HGW en camino</h4>
-                        <p>Espacio reservado para las innovaciones biotecnológicas en fase avanzada de registro sanitario en Colombia.</p>
+                        <div class="product-visual"><span class="emoji">⚡</span><span>Combo Energía Diaria</span></div>
+                        <div class="product-hook">Para jornadas activas y frente a pantallas.</div>
+                        <h3>Combo Energía Diaria</h3>
+                        <p>Berry Coffee y caramelos BlueBerry Candy.</p>
                     </div>
-                    <a href="https://wa.me/573041222672?text=Consultar%20Lanzamientos" class="btn-secondary" target="_blank">Saber Más por WhatsApp</a>
+                    <a href="https://wa.me/573041222672?text=Hola%20Daniel,%20quiero%20info%20del%20Combo%20Energ%C3%ADa%20Diaria%20(origen%3Dcombo_energia)." class="btn-buy" target="_blank" rel="noopener noreferrer">Pedir Combo por WhatsApp</a>
                 </div>
-
-                <div class="product-card" style="background: rgba(255, 255, 255, 0.7); opacity: 0.9;">
+                <div class="product-card reveal-scale delay-3" data-category="descanso">
                     <div>
-                        <div class="product-img-box" style="border-style: dotted;">Próximo Lanzamiento 2026</div>
-                        <div class="product-hook">"Soporte cognitivo celular"</div>
-                        <h4>Lanzamiento HGW en camino</h4>
-                        <p>Nuevas líneas de suplementación avanzada para el rendimiento diario y apoyo cognitivo.</p>
+                        <div class="product-visual"><span class="emoji">🌿</span><span>Combo Bienestar Diario</span></div>
+                        <div class="product-hook">Acompaña tu digestión y energía matutina.</div>
+                        <h3>Combo Refuerzo Diario</h3>
+                        <p>Ganoderma Coffee con Lactiberry para compartir en familia.</p>
                     </div>
-                    <a href="https://wa.me/573041222672?text=Consultar%20Lanzamientos" class="btn-secondary" target="_blank">Saber Más por WhatsApp</a>
+                    <a href="https://wa.me/573041222672?text=Hola%20Daniel,%20quiero%20info%20del%20Combo%20Refuerzo%20Diario%20(origen%3Dcombo_refuerzo)." class="btn-buy" target="_blank" rel="noopener noreferrer">Pedir Combo por WhatsApp</a>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- SECCIÓN OPORTUNIDAD CON ENFOQUE DE PROPÓSITO -->
-    <section class="section-block bg-slate-soft" id="negocio">
+    <section class="section-block bg-dark-lineas" id="categorias">
         <div class="container">
-            <div class="business-wrapper">
+            <div class="section-header reveal">
+                <span class="section-tag">Explora por Línea</span>
+                <h2 class="section-title">Las 5 Líneas Principales HGW</h2>
+                <p>En escritorio se muestran en una sola línea horizontal; haz clic para filtrar.</p>
+            </div>
+            <div class="categories-5-row">
+                <a href="#tendencia" class="category-item-card reveal delay-1 js-set-filter" data-filter="energia">
+                    <div class="cat-icon-wrapper">☕</div>
+                    <h3>Alimentos & Bebidas</h3>
+                    <span>Ver energía</span>
+                </a>
+                <a href="#tendencia" class="category-item-card reveal delay-2 js-set-filter" data-filter="intimo">
+                    <div class="cat-icon-wrapper">🧴</div>
+                    <h3>Higiene Personal</h3>
+                    <span>Ver cuidado</span>
+                </a>
+                <a href="#tendencia" class="category-item-card reveal delay-3 js-set-filter" data-filter="descanso">
+                    <div class="cat-icon-wrapper">✨</div>
+                    <h3>Belleza & Skin Care</h3>
+                    <span>Ver bienestar</span>
+                </a>
+                <a href="#tendencia" class="category-item-card reveal delay-4 js-set-filter" data-filter="energia">
+                    <div class="cat-icon-wrapper">🌿</div>
+                    <h3>Suplementos</h3>
+                    <span>Ver energía</span>
+                </a>
+                <a href="#tendencia" class="category-item-card reveal delay-5 js-set-filter" data-filter="descanso">
+                    <div class="cat-icon-wrapper">🏡</div>
+                    <h3>Bienestar & Hogar</h3>
+                    <span>Ver descanso</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-block bg-dark-base" id="negocio">
+        <div class="container">
+            <div class="business-wrapper reveal-scale">
                 <div class="business-header">
-                    <h2>Naciste para Algo Más Grande que Vivir para Pagar Deudas</h2>
-                    <p>La vida plena se construye en equilibrio. Creemos que la verdadera libertad consiste en disponer de la salud óptima para disfrutar de tu tiempo, la presencia para estar al lado de tu familia en momentos clave y la capacidad de construir un legado duradero para las futuras generaciones.</p>
+                    <h2>Naciste para algo más que vivir corriendo</h2>
+                    <p>Construye una fuente de ingresos complementaria recomendando productos de consumo diario, con flexibilidad de horario y acompañamiento cercano.</p>
                 </div>
-
                 <div class="purpose-grid">
-                    <div class="purpose-card">
+                    <div class="purpose-card reveal delay-1">
                         <div class="icon">👨‍👩‍👧‍👦</div>
-                        <h4>Tiempo en Familia</h4>
-                        <p>Recupera horas de incalculable valor y sé el protagonista de la vida de tus hijos y seres queridos, no un espectador ausente.</p>
+                        <h3>Tiempo en Familia</h3>
+                        <p>Organiza tus bloques de trabajo alrededor de tus prioridades.</p>
                     </div>
-                    <div class="purpose-card">
-                        <div class="icon">🌿</div>
-                        <h4>Salud Integral</h4>
-                        <p>La riqueza económica sin salud carece de sentido. Priorizamos la vitalidad celular y mental como las bases de tu éxito.</p>
+                    <div class="purpose-card reveal delay-2">
+                        <div class="icon">📲</div>
+                        <h3>Herramientas Digitales</h3>
+                        <p>Guías simples para TikTok, WhatsApp Business y seguimiento.</p>
                     </div>
-                    <div class="purpose-card">
-                        <div class="icon">🏛</div>
-                        <h4>Un Legado Real</h4>
-                        <p>Desarrolla un modelo de distribución de consumo masivo con un sistema escalable y honesto que impacte la vida de otros.</p>
+                    <div class="purpose-card reveal delay-3">
+                        <div class="icon">🏛️</div>
+                        <h3>Sistema Duplicable</h3>
+                        <p>Capacitación en vivo y plan de acción de 10 días con Team Elite.</p>
                     </div>
                 </div>
-
-                <div class="cta-business-box">
-                    <h3 style="font-size: 1.45rem; margin-bottom: 10px; font-weight: 700; color: white;">Únete a nuestra Comunidad Team Elite</h3>
-                    <p style="font-size: 0.95rem; color: #A1A1AA; line-height: 1.6;">Te guiamos paso a paso en tu formación profesional, dotándote de herramientas de marketing digital, estrategias probadas y un equipo unido enfocado en tu desarrollo.</p>
-                    <a href="https://wa.me/573041222672?text=Hola%20Daniel,%20quiero%20conocer%20la%20oportunidad%20con%20proposito" class="btn-gold" target="_blank">Hablar con Daniel Currea por WhatsApp</a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- SECCIÓN DE CIERRE Y AJUSTE DE VIDA -->
-    <section class="section-block bg-white glow-bg-section" id="cierre">
-        <div class="container">
-            <div class="closing-wrapper">
-                <h2 class="closing-title">Nunca es Tarde para Crear un Ajuste en tu Vida</h2>
-                <p class="closing-quote">
-                    El mejor momento para plantar un árbol fue hace 20 años; el segundo mejor momento es hoy. Regálate la oportunidad de restaurar la armonía en tus pilares fundamentales de bienestar.
-                </p>
-
-                <div class="pillars-3-health">
-                    <div class="health-card">
-                        <h4>🙏 Salud Espiritual</h4>
-                        <p>Vivir en plena coherencia con tus valores morales primordiales, desarrollando claridad mental y un claro sentido de contribución humana.</p>
-                    </div>
-                    <div class="health-card">
-                        <h4>🧠 Salud Física y Mental</h4>
-                        <p>Nutrir tus células con prevención activa, regulando de forma natural el estrés diario para un estado de energía vibrante.</p>
-                    </div>
-                    <div class="health-card">
-                        <h4>📈 Salud Financiera</h4>
-                        <p>Edificar la tranquilidad y prosperidad económica a mediano y largo plazo mediante un sistema sostenible, heredable y equitativo.</p>
-                    </div>
+                <div class="cta-business-box reveal">
+                    <h3>Únete a Comunidad Team Elite</h3>
+                    <p>Cuéntame si buscas empezar vendiendo productos o armar equipo, y te envío la ruta de inicio.</p>
+                    <a href="https://wa.me/573041222672?text=Hola%20Daniel,%20quiero%20conocer%20la%20oportunidad%20Team%20Elite%20(origen%3Dnegocio_cte)." class="btn-buy" style="display:inline-block; padding: 15px 34px;" target="_blank" rel="noopener noreferrer">Hablar con Daniel Currea por WhatsApp</a>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- CONTROLES FLOTANTES -->
     <div class="floating-controls">
-        <a href="#inicio" class="btn-float-top" title="Volver al inicio">↑</a>
-        <a href="https://wa.me/573041222672?text=Hola%20Daniel,%20quiero%20recibir%20asesoria" class="btn-float-wa" target="_blank">
-            💬 Asesoría
-        </a>
+        <a href="#inicio" class="btn-float-top" aria-label="Volver al inicio">↑</a>
+        <a href="https://wa.me/573041222672?text=Hola%20Daniel,%20vengo%20de%20tu%20web%20(origen%3Dflotante)%20y%20quiero%20asesor%C3%ADa." class="btn-float-wa" target="_blank" rel="noopener noreferrer">💬 Asesoría</a>
     </div>
 
-    <!-- POP-UP EXIT INTENT CON CAPTURA DE BASE DE DATOS (3 CAMPOS SOLICITADOS) -->
-    <div class="modal-overlay" id="exitModal">
+    <div class="modal-overlay" id="guideModal" role="dialog" aria-modal="true" aria-labelledby="guideModalTitle">
         <div class="modal-box">
-            <span class="modal-close" id="closeModal">&times;</span>
-            <div style="font-size: 2.8rem; margin-bottom: 12px; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.1));">🎁</div>
-            <h3>¡No te vayas sin tu obsequio!</h3>
-            <p style="color: var(--text-body); font-size: 0.92rem; line-height: 1.6;">Ingresa tus datos a continuación para recibir nuestro <strong>Catálogo Digital de Productos y la Guía de Descuentos 2026</strong> directamente en tu correo y WhatsApp.</p>
-            
+            <button type="button" class="modal-close" id="closeModal" aria-label="Cerrar ventana">&times;</button>
+            <div style="font-size: 2.5rem; margin-bottom: 10px;">🎁</div>
+            <h3 id="guideModalTitle">Recibe el Catálogo Digital 2026</h3>
+            <p style="font-size: 0.9rem; color: var(--text-muted);">Déjanos tus datos y te enviamos la información por WhatsApp.</p>
             <form id="leadForm" class="modal-form">
                 <div class="form-group">
-                    <label for="form-nombre">Nombre Completo:</label>
-                    <input type="text" id="form-nombre" name="nombre" required placeholder="Ej. Juan Pérez">
+                    <label for="form-nombre">Nombre completo</label>
+                    <input type="text" id="form-nombre" name="nombre" required placeholder="Ej. Laura Gómez">
                 </div>
                 <div class="form-group">
-                    <label for="form-correo">Correo Electrónico:</label>
-                    <input type="email" id="form-correo" name="correo" required placeholder="ejemplo@correo.com">
+                    <label for="form-interes">¿Qué te interesa más?</label>
+                    <select id="form-interes" name="interes" required>
+                        <option value="Productos y Combos">Productos y Combos para mí</option>
+                        <option value="Oportunidad Team Elite">Generar ingresos con Team Elite</option>
+                        <option value="Ambos">Ambos (Bienestar y Negocio)</option>
+                    </select>
                 </div>
                 <div class="form-group">
-                    <label for="form-whatsapp">WhatsApp (con indicativo de país):</label>
-                    <input type="tel" id="form-whatsapp" name="whatsapp" required placeholder="Ej. +57 304 1222672">
+                    <label for="form-whatsapp">WhatsApp (con indicativo)</label>
+                    <input type="tel" id="form-whatsapp" name="whatsapp" required placeholder="Ej. +57 300 0000000">
                 </div>
-                <button type="submit" class="btn-gift">Enviar y Recibir Obsequio</button>
+                <button type="submit" class="btn-buy">Solicitar por WhatsApp</button>
             </form>
-            
             <div id="formSuccess" class="form-success-msg">
-                ¡Registro completado con éxito! Redirigiéndote a WhatsApp...
+                <p>¡Listo! Tus datos quedaron guardados. Si WhatsApp no se abrió automáticamente:</p>
+                <a id="fallbackWaLink" href="#" class="btn-buy" style="margin-top: 12px;" target="_blank" rel="noopener noreferrer">Abrir WhatsApp ahora</a>
             </div>
         </div>
     </div>
 
-    <!-- FOOTER -->
     <footer>
-        <p>© 2026 HGW Colombia — Salud, Propósito de Vida y Transformación Integral. Todos los derechos reservados.</p>
-        <p style="margin-top: 10px; font-weight: 500;">Contacto Directo WhatsApp: <a href="https://wa.me/573041222672">+57 304 1222672</a></p>
+        <p>© 2026 HGW Latam by DC pro — Comunidad Team Elite. Distribuidor independiente.</p>
+        <p style="margin-top: 8px;">Contacto directo: <a href="https://wa.me/573041222672" target="_blank" rel="noopener noreferrer">+57 304 1222672</a></p>
+        <p class="disclaimer">Aviso: Los productos presentados son artículos de bienestar, higiene y consumo diario; no sustituyen diagnóstico, tratamiento ni asesoría médica profesional. Los resultados de negocio dependen de la dedicación y constancia de cada persona.</p>
     </footer>
 
-    <!-- LÓGICA DE INTERACCIÓN SCRIPT (MENÚ MÓVIL, EXIT-INTENT Y FORMULARIO) -->
     <script>
-        // 1. TOGGLE MENÚ HAMBURGUESA EN MÓVIL
-        const hamburgerBtn = document.getElementById('hamburgerBtn');
-        const navLinks = document.getElementById('navLinks');
+        /* ----- 1. BARRA DE PROGRESO + PARALLAX HORIZONTAL SUAVE ACOTADO ----- */
+        const scrollProgress = document.getElementById('scrollProgress');
+        const hParallaxTrack = document.getElementById('hParallaxTrack');
 
-        hamburgerBtn.addEventListener('click', () => {
-            hamburgerBtn.classList.toggle('active');
-            navLinks.classList.toggle('active');
-        });
+        window.addEventListener('scroll', () => {
+            const scrollTop = window.scrollY;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            scrollProgress.style.width = `${docHeight > 0 ? (scrollTop / docHeight) * 100 : 0}%`;
 
-        // Cerrar menú al hacer clic en cualquier enlace
-        document.querySelectorAll('.nav-links a').forEach(link => {
-            link.addEventListener('click', () => {
-                hamburgerBtn.classList.remove('active');
-                navLinks.classList.remove('active');
-            });
-        });
-
-        // 2. LÓGICA EXIT-INTENT MODAL
-        let modalShown = false;
-        const modal = document.getElementById('exitModal');
-        const closeModal = document.getElementById('closeModal');
-        const form = document.getElementById('leadForm');
-        const successDiv = document.getElementById('formSuccess');
-
-        document.addEventListener('mouseleave', function(e) {
-            if (e.clientY < 10 && !modalShown) {
-                modal.style.display = 'flex';
-                setTimeout(() => {
-                    modal.style.opacity = '1';
-                    modal.querySelector('.modal-box').style.transform = 'scale(1)';
-                }, 50);
-                modalShown = true;
+            if (hParallaxTrack) {
+                const offset = -((scrollTop * 0.35) % 680);
+                hParallaxTrack.style.transform = `translateX(${offset}px)`;
             }
-        });
+        }, { passive: true });
 
-        function hideModal() {
-            modal.style.opacity = '0';
-            modal.querySelector('.modal-box').style.transform = 'scale(0.85)';
-            setTimeout(() => {
-                modal.style.display = 'none';
-            }, 400);
+        /* ----- 2. REVELADO VERTICAL Y HORIZONTAL CON INTERSECTION OBSERVER ----- */
+        const revealEls = document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale');
+        if ('IntersectionObserver' in window) {
+            const observer = new IntersectionObserver((entries, obs) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        obs.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.1, rootMargin: '0px 0px -24px 0px' });
+            revealEls.forEach(el => observer.observe(el));
+        } else {
+            revealEls.forEach(el => el.classList.add('is-visible'));
         }
 
-        closeModal.addEventListener('click', hideModal);
-
-        window.addEventListener('click', function(e) {
-            if (e.target === modal) {
-                hideModal();
-            }
+        /* ----- 3. MENÚ HAMBURGUESA ----- */
+        const hamburgerBtn = document.getElementById('hamburgerBtn');
+        const navLinks = document.getElementById('navLinks');
+        function closeMobileMenu() {
+            hamburgerBtn.classList.remove('active');
+            navLinks.classList.remove('active');
+            hamburgerBtn.setAttribute('aria-expanded', 'false');
+        }
+        hamburgerBtn.addEventListener('click', () => {
+            const isOpen = navLinks.classList.toggle('active');
+            hamburgerBtn.classList.toggle('active', isOpen);
+            hamburgerBtn.setAttribute('aria-expanded', String(isOpen));
         });
+        document.querySelectorAll('.nav-links a').forEach(link => link.addEventListener('click', closeMobileMenu));
 
-        // 3. ENVÍO DE DATOS Y REDIRECCIÓN A WHATSAPP
-        form.addEventListener('submit', function(e) {
+        /* ----- 4. HERO SLIDER ----- */
+        const sliderTrack = document.getElementById('sliderTrack');
+        const dots = document.querySelectorAll('.slider-dot');
+        const heroSlider = document.getElementById('heroSlider');
+        let currentSlide = 0;
+        function goToSlide(index) {
+            currentSlide = (index + 2) % 2;
+            sliderTrack.style.transform = `translateX(-${currentSlide * 50}%)`;
+            dots.forEach((dot, i) => dot.classList.toggle('active', i === currentSlide));
+        }
+        document.getElementById('prevSlide').addEventListener('click', () => goToSlide(currentSlide - 1));
+        document.getElementById('nextSlide').addEventListener('click', () => goToSlide(currentSlide + 1));
+        dots.forEach(dot => dot.addEventListener('click', () => goToSlide(Number(dot.dataset.slide))));
+        let autoSlide = setInterval(() => goToSlide(currentSlide + 1), 8000);
+        heroSlider.addEventListener('mouseenter', () => clearInterval(autoSlide));
+        heroSlider.addEventListener('mouseleave', () => { autoSlide = setInterval(() => goToSlide(currentSlide + 1), 8000); });
+
+        /* ----- 5. FILTROS + CAMBIO DE TONALIDAD VERDE OSCURA ----- */
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const productCards = document.querySelectorAll('#productsGrid .product-card');
+        const productsSection = document.getElementById('tendencia');
+        const categoryTag = document.getElementById('categoryTag');
+        const tagLabels = {
+            all: 'Alta Demanda • Todas las líneas',
+            intimo: 'Categoría • Cuidado Íntimo',
+            energia: 'Categoría • Energía y Vista',
+            descanso: 'Categoría • Descanso y Bienestar'
+        };
+        function applyFilter(filterValue) {
+            filterBtns.forEach(btn => btn.classList.toggle('active', btn.dataset.filter === filterValue));
+            productsSection.dataset.theme = filterValue;
+            categoryTag.textContent = tagLabels[filterValue] || tagLabels.all;
+            productCards.forEach(card => {
+                const match = filterValue === 'all' || card.dataset.category === filterValue;
+                card.classList.toggle('hidden', !match);
+                if (match) card.classList.add('is-visible');
+            });
+        }
+        filterBtns.forEach(btn => btn.addEventListener('click', () => applyFilter(btn.dataset.filter)));
+        document.querySelectorAll('.js-set-filter').forEach(link => link.addEventListener('click', () => applyFilter(link.dataset.filter)));
+
+        /* ----- 6. MODAL ----- */
+        const modal = document.getElementById('guideModal');
+        const closeModalBtn = document.getElementById('closeModal');
+        const form = document.getElementById('leadForm');
+        const successDiv = document.getElementById('formSuccess');
+        const fallbackWaLink = document.getElementById('fallbackWaLink');
+        let modalShownOnce = false;
+        function openModal() {
+            modal.classList.add('open');
+            modalShownOnce = true;
+            document.getElementById('form-nombre').focus();
+        }
+        function closeModal() { modal.classList.remove('open'); }
+        document.querySelectorAll('.js-open-guide').forEach(btn => btn.addEventListener('click', openModal));
+        closeModalBtn.addEventListener('click', closeModal);
+        modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && modal.classList.contains('open')) closeModal(); });
+        document.addEventListener('mouseleave', (e) => { if (e.clientY < 8 && !modalShownOnce) openModal(); });
+
+        form.addEventListener('submit', (e) => {
             e.preventDefault();
-            const submitBtn = form.querySelector('button[type="submit"]');
-            submitBtn.textContent = 'Enviando...';
-            submitBtn.disabled = true;
-
-            const leadNombre = document.getElementById('form-nombre').value;
-            const leadWhatsApp = document.getElementById('form-whatsapp').value;
-
-            setTimeout(() => {
-                form.style.display = 'none';
-                successDiv.style.display = 'block';
-
-                setTimeout(() => {
-                    window.open(`https://wa.me/573041222672?text=Hola%20Daniel,%20me%20acabo%20de%20registrar%20en%20tu%20sitio%20web.%20Mi%20nombre%20es%20${encodeURIComponent(leadNombre)}%20y%20mi%20teléfono%20es%20${encodeURIComponent(leadWhatsApp)}.%20Quiero%20solicitar%20mi%20catálogo%20y%20obsequio%20prometido.`, '_blank');
-                    hideModal();
-                }, 1200);
-            }, 600);
+            const nombre = document.getElementById('form-nombre').value.trim();
+            const interes = document.getElementById('form-interes').value;
+            const whatsapp = document.getElementById('form-whatsapp').value.trim();
+            try {
+                const leads = JSON.parse(localStorage.getItem('hgw_dc_leads') || '[]');
+                leads.push({ nombre, interes, whatsapp, fecha: new Date().toISOString() });
+                localStorage.setItem('hgw_dc_leads', JSON.stringify(leads));
+            } catch (_) {}
+            const mensaje = `Hola Daniel, me registré en tu web (origen=modal_catalogo). Mi nombre es ${nombre}, mi WhatsApp es ${whatsapp} y me interesa: ${interes}.`;
+            const waUrl = `https://wa.me/573041222672?text=${encodeURIComponent(mensaje)}`;
+            fallbackWaLink.href = waUrl;
+            form.style.display = 'none';
+            successDiv.style.display = 'block';
+            window.open(waUrl, '_blank', 'noopener,noreferrer');
         });
     </script>
 </body>
